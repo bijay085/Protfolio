@@ -189,7 +189,7 @@ h2.sh-t {
   font-weight: 500;
   letter-spacing: .06em;
   position: relative;
-  cursor: default;
+  cursor: pointer;
   display: flex;
   align-items: center
 }
@@ -4716,5 +4716,256 @@ body.legal-page main#main-content {
   #hero {
     padding-top: 76px;
     padding-bottom: 36px
+  }
+}
+
+/* 404 */
+.error-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: var(--tx);
+  background:
+    linear-gradient(rgba(36, 87, 230, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 87, 230, .035) 1px, transparent 1px),
+    var(--bg);
+  background-size: 48px 48px
+}
+
+.error-header,
+.error-footer {
+  width: min(100% - 48px, 1160px);
+  margin-inline: auto
+}
+
+.error-header {
+  padding-top: 28px
+}
+
+.error-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px
+}
+
+.error-brand img {
+  border: 1px solid var(--bdr2);
+  border-radius: 50%
+}
+
+.error-brand span {
+  display: grid;
+  gap: 1px
+}
+
+.error-brand strong {
+  font-family: var(--body);
+  font-size: .95rem;
+  font-weight: 600
+}
+
+.error-brand small {
+  color: var(--tx2);
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .08em
+}
+
+.error-main {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 48px 24px
+}
+
+.error-card {
+  position: relative;
+  width: min(100%, 720px);
+  padding: clamp(32px, 6vw, 64px);
+  overflow: hidden;
+  border: 1px solid var(--bdr);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 24px 70px rgba(19, 34, 56, .1)
+}
+
+.error-code {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--vi);
+  font-family: var(--dsp);
+  font-size: clamp(4.75rem, 14vw, 9rem);
+  font-weight: 700;
+  line-height: .78;
+  letter-spacing: -.06em
+}
+
+.error-label {
+  margin-bottom: 12px;
+  color: var(--cy);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .16em
+}
+
+.error-card h1 {
+  max-width: 620px;
+  margin-bottom: 14px;
+  font-family: var(--dsp);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -.035em
+}
+
+.error-copy {
+  max-width: 570px;
+  color: var(--tx-p);
+  font-family: var(--para);
+  font-size: 1rem;
+  line-height: 1.7
+}
+
+.error-about {
+  max-width: 590px;
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--cy);
+  background: var(--c06)
+}
+
+.error-about strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--body);
+  font-size: .9rem;
+  font-weight: 600
+}
+
+.error-about p {
+  color: var(--tx2);
+  font-family: var(--para);
+  font-size: .88rem;
+  line-height: 1.6
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px
+}
+
+.error-actions a {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid var(--vi);
+  border-radius: 10px;
+  font-family: var(--body);
+  font-size: .88rem;
+  font-weight: 600;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s
+}
+
+.error-actions a:hover {
+  transform: translateY(-2px)
+}
+
+.error-actions a:focus-visible {
+  outline: 3px solid var(--v15);
+  outline-offset: 3px
+}
+
+.error-primary {
+  color: #fff;
+  background: var(--vi)
+}
+
+.error-secondary {
+  color: var(--vi);
+  background: transparent
+}
+
+.error-secondary:hover {
+  color: #fff;
+  background: var(--vi)
+}
+
+.error-corner {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  pointer-events: none
+}
+
+.error-corner-tl {
+  top: 14px;
+  left: 14px;
+  border-top: 2px solid var(--vi);
+  border-left: 2px solid var(--vi)
+}
+
+.error-corner-br {
+  right: 14px;
+  bottom: 14px;
+  border-right: 2px solid var(--cy);
+  border-bottom: 2px solid var(--cy)
+}
+
+.error-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  color: var(--tx2);
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .08em
+}
+
+@media(max-width:600px) {
+  .error-header,
+  .error-footer {
+    width: min(100% - 30px, 1160px)
+  }
+
+  .error-header {
+    padding-top: 18px
+  }
+
+  .error-main {
+    padding: 28px 15px
+  }
+
+  .error-card {
+    padding: 34px 22px;
+    border-radius: 18px
+  }
+
+  .error-code {
+    margin-bottom: 20px
+  }
+
+  .error-actions {
+    display: grid
+  }
+
+  .error-actions a {
+    width: 100%
+  }
+
+  .error-footer {
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 16px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .error-actions a {
+    transition: none
   }
 }
