@@ -1,6 +1,11 @@
+/* Self-hosted: Google's gstatic build ships maxp.maxZones=0 for this font, which Firefox
+   logs as "Bad maxZones" (cosmetic, does not affect rendering). Re-saved with fontTools to
+   set a valid maxZones/maxTwilightPoints so the warning doesn't show up in anyone's console. */
+@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/chakra-petch-400.woff2') format('woff2')}
+@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/chakra-petch-700.woff2') format('woff2')}
+
 :root {
   --bg: #f4f6f8;
-  --bg-soft: #e9eef3;
   --bdr: #d7e0e8;
   --bdr2: #b9c8d8;
   --vi: #2457e6;
@@ -17,28 +22,20 @@
   --tx3: #697683;
   --red: #c33f5a;
   --card: #fff;
-  --surface-1: #fff;
   --surface-2: #f4f7fa;
-  --line-soft: rgba(185, 200, 216, .8);
-  --shadow-card: 0 12px 30px rgba(23, 43, 67, .06);
-  --dsp: 'Chakra Petch Fallback', sans-serif;
+  --dsp: 'Chakra Petch', 'Chakra Petch Fallback', sans-serif;
   --mono: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace;
   --body: 'DM Sans', 'DM Sans Fallback', sans-serif;
   --para: 'Atkinson Hyperlegible', 'Atkinson Hyperlegible Fallback', sans-serif;
   --list: 'IBM Plex Sans', 'IBM Plex Sans Fallback', sans-serif;
   --page-gutter: clamp(44px, 5vw, 96px);
-  --section-y: 112px;
   --p-size: 1rem;
-  --p-weight: 400;
   --p-leading: 1.75;
   --li-size: .875rem;
   --li-weight: 400;
-  --li-leading: 1.6;
   --li-gap: 8px;
   --h2-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  --h2-weight: 700;
-  --h3-size: 1.2rem;
-  --h3-weight: 700
+  --h3-size: 1.2rem
 }
 
 *,
@@ -787,6 +784,7 @@ section::after {
 
 .exp-hud {
   position: relative;
+  border: 1px solid var(--bdr);
   transition: border-color .2s
 }
 
@@ -839,12 +837,22 @@ section::after {
 .exp-hud-top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px
+}
+
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: 0 0 auto;
+  text-align: right
 }
 
 .exp-role {
-  text-transform: uppercase
+  text-transform: none
 }
 
 .exp-date {
@@ -853,8 +861,7 @@ section::after {
 }
 
 .exp-co {
-  text-transform: uppercase;
-  margin-bottom: 10px
+  text-transform: uppercase
 }
 
 .exp-hud.cy .exp-co {
@@ -923,8 +930,8 @@ section::after {
   gap: 24px;
   padding: 24px 28px;
   font-size: var(--h3-size);
-  font-weight: 700;
-  letter-spacing: .015em;
+  font-weight: 600;
+  letter-spacing: normal;
   line-height: 1.35
 }
 
@@ -1020,8 +1027,6 @@ section::after {
   }
 
   #about #aText:not(.is-expanded) > p:nth-of-type(n+2),
-  #about #aText:not(.is-expanded) > .about-label,
-  #about #aText:not(.is-expanded) > ul,
   #about #aText:not(.is-expanded) > .grad-line {
     display: none;
   }
@@ -1168,8 +1173,8 @@ section::after {
 }
 
 .sk-hud-title {
-  letter-spacing: .12em;
-  text-transform: uppercase
+  letter-spacing: normal;
+  text-transform: none
 }
 
 .sk-hud-items {
@@ -1178,8 +1183,11 @@ section::after {
 }
 
 .sk-hud-item {
-  font-size: .88rem;
-  padding: 5px 12px;
+  font-size: .72rem;
+  font-family: var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
   border: 1px solid var(--bdr);
   transition: all .15s;
   cursor: default;
@@ -1287,8 +1295,8 @@ section::after {
 }
 
 .pt {
-  text-transform: uppercase;
-  letter-spacing: .04em
+  text-transform: none;
+  letter-spacing: normal
 }
 
 .pt.dm {
@@ -1343,6 +1351,8 @@ section::after {
 .tg {
   font-family: var(--mono);
   font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
   padding: 4px 10px;
   border: 1px solid var(--bdr);
   transition: all .15s;
@@ -1431,8 +1441,8 @@ section::after {
 }
 
 .si {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1456,14 +1466,14 @@ section::after {
 }
 
 .sc:hover .si {
-  background: var(--vi);
-  color: #000;
+  background: var(--v15);
+  color: var(--vi);
   border-color: var(--vi)
 }
 
 .stt {
-  text-transform: uppercase;
-  letter-spacing: .04em
+  text-transform: none;
+  letter-spacing: normal
 }
 
 .ct-info-bar {
@@ -1505,17 +1515,12 @@ section::after {
 }
 
 .ct-link:focus-visible,
-.ct-sb:focus-visible {
-  outline: 2px solid var(--cy);
-  outline-offset: 3px
-}
-
 .ct-val.plain {
   cursor: default
 }
 
 .ct-val.green {
-  color: #34d399;
+  color: #087f5b;
   cursor: default
 }
 
@@ -1650,47 +1655,6 @@ section::after {
 
 #btt svg {
   transition: transform .2s
-}
-
-#foot {
-  padding: 30px 24px 22px
-}
-
-.foot-main {
-  display: flex;
-  align-items: center;
-  padding-bottom: 0
-}
-
-.foot-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px
-}
-
-.foot-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--vi);
-  font-family: var(--dsp);
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .05em
-}
-
-.foot-brand div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px
-}
-
-.foot-brand strong {
-  font-family: var(--dsp);
-  font-size: .95rem;
-  letter-spacing: .06em;
-  text-transform: uppercase
 }
 
 .profile-img::before {
@@ -2029,10 +1993,6 @@ section {
     font-size: .72rem
   }
 
-  .sk-hud-item {
-    font-size: .82rem
-  }
-
   .tg {
     font-size: .64rem
   }
@@ -2215,11 +2175,6 @@ section {
   }
 }
 
-.results-intro {
-  color: var(--tx2);
-  margin-bottom: 22px
-}
-
 .results-grid,
 .faq-grid {
   display: grid;
@@ -2257,10 +2212,54 @@ section {
 
 .result-card figcaption strong {
   color: var(--cy);
-  font-family: var(--dsp);
+  font-family: var(--body);
+  font-weight: 600;
   font-size: .95rem;
-  letter-spacing: .04em;
-  text-transform: uppercase
+  letter-spacing: normal;
+  text-transform: none
+}
+
+.results-outcomes {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--bdr)
+}
+
+.results-outcomes h3 {
+  margin-bottom: 16px
+}
+
+.results-outcomes ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 28px
+}
+
+.results-outcomes li {
+  position: relative;
+  display: block;
+  padding-left: 18px;
+  color: var(--tx-p);
+  font-family: var(--para);
+  font-size: var(--p-size);
+  line-height: var(--p-leading)
+}
+
+.results-outcomes li::before {
+  position: absolute;
+  top: .72em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vi);
+  content: ''
+}
+
+@media(max-width:700px) {
+  .results-outcomes ul {
+    grid-template-columns: 1fr
+  }
 }
 
 .faq-item {
@@ -2275,7 +2274,7 @@ section {
 
 .faq-item summary {
   position: relative;
-  font-family: var(--dsp)
+  font-family: var(--body)
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -2516,6 +2515,7 @@ main#main-content > section::after,
 
 main#main-content > section {
   max-width: 1320px;
+  margin: 0 auto;
   padding: 112px 24px;
   border-bottom: 1px solid var(--bdr)
 }
@@ -2603,16 +2603,7 @@ main#main-content > section {
 }
 
 .exp-hud {
-  padding: 24px 26px;
-  background: rgba(255, 255, 255, .8);
-  border: 1px solid var(--bdr);
-  border-left: 4px solid var(--cc);
-  border-radius: 16px;
-  box-shadow: 0 12px 32px rgba(23, 43, 67, .06)
-}
-
-.hud-corner {
-  display: none
+  padding: 24px 26px
 }
 
 .exp-date,
@@ -2635,7 +2626,9 @@ main#main-content > section {
 .result-card,
 .faq-item,
 .ct-info-bar,
-.ct-sb {
+.ct-sb,
+.exp-hud,
+.sk-card {
   background: #fff;
   border-color: var(--bdr);
   border-radius: 18px;
@@ -2791,10 +2784,9 @@ main#main-content > section {
 .sk-card {
   position: relative;
   min-width: 0;
-  padding: 22px;
+  padding: 24px;
   overflow: hidden;
   border: 1px solid rgba(91, 126, 177, .32);
-  border-radius: 14px;
   transition: border-color .2s, background .2s, transform .2s, box-shadow .2s
 }
 
@@ -2836,12 +2828,7 @@ main#main-content > section {
   height: 9px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: var(--cc);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--cc) 72%, transparent)
-}
-
-.sk-card .sk-hud-title {
-  color: var(--cc)
+  background: var(--cc)
 }
 
 .sk-card-count {
@@ -3110,16 +3097,9 @@ main#main-content > section {
   }
 }
 
-/* About copy: one consistent editorial hierarchy for heading, prose and bullets. */
+/* About copy: one consistent editorial hierarchy. */
 
-#aText .about-label {
-  color: var(--vi);
-  margin: 30px 0 14px;
-  letter-spacing: .08em;
-  text-transform: uppercase
-}
-
-#aText > p:not(.about-label):not(.grad-line) {
+#aText > p:not(.grad-line) {
   margin: 0 0 18px;
   color: var(--tx2)
 }
@@ -3198,13 +3178,12 @@ main#main-content > section {
 
 /* Experience typography: display headings, readable prose, technical bullets. */
 
-#experience .exp-role,
-#experience .exp-date {
-  font-family: var(--dsp)
+#experience .exp-role {
+  font-family: var(--body)
 }
 
-#experience .exp-role {
-  letter-spacing: .035em
+#experience .exp-date {
+  font-family: var(--dsp)
 }
 
 #experience .exp-co {
@@ -3300,24 +3279,6 @@ main#main-content > section {
   #prGrid .pc-lead {
     grid-column: auto
   }
-
-  #svGrid .sc {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: 10px 16px;
-    align-items: start;
-    padding: 20px 0
-  }
-
-  #svGrid .si {
-    grid-row: span 3
-  }
-
-  #svGrid .stt,
-  #svGrid .sd {
-    grid-column: 2;
-    text-align: left
-  }
 }
 
 /* Services: two readable columns on desktop, with availability kept in flow. */
@@ -3335,30 +3296,10 @@ main#main-content > section {
 
 /* The footer now belongs to the light editorial shell instead of a separate dark theme. */
 
-#foot {
-  background: #e7eef7;
-  border-top: 1px solid #cbd8e8
-}
-
-#foot .foot-mark {
-  color: var(--vi);
-  background: #fff;
-  border-color: #b9c9df
-}
-
 /* Compact mobile cards: keep Experience denser and service icons proportional. */
 @media(max-width:900px) {
-  #svGrid .si {
-    width: 32px;
-    height: 32px;
-    font-size: .68rem;
-    border-radius: 7px
-  }
-
   #experience .exp-hud {
-    padding: 17px 16px;
-    border-left-width: 3px;
-    border-radius: 14px
+    padding: 17px 16px
   }
 
   #experience .exp-hud-top {
@@ -3368,7 +3309,13 @@ main#main-content > section {
 
   #experience .exp-role {
     margin-bottom: 5px;
-    font-size: 1rem
+    font-size: var(--h3-size)
+  }
+
+  #experience .exp-meta {
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px
   }
 
   #experience .exp-date {
@@ -3402,8 +3349,7 @@ main#main-content > section {
   }
 
   #experience .etag {
-    padding: 5px 8px;
-    font-size: .62rem
+    padding: 5px 8px
   }
 }
 
@@ -3428,9 +3374,9 @@ main#main-content > section {
     grid-template-areas: "icon title"
       "icon description"
       "icon availability";
-    gap: 8px 16px;
+    gap: 16px;
     align-items: start;
-    padding: 24px
+    padding: 24px 24px 22px
   }
 
   #services #svGrid .si {
@@ -3443,6 +3389,10 @@ main#main-content > section {
 
   #services #svGrid .sd {
     grid-area: description
+  }
+
+  #services #svGrid .exp-tags {
+    grid-area: availability
   }
 }
 
@@ -3458,9 +3408,8 @@ main#main-content > section {
 
 main p:not(#hRole):not(.grad-line),
 #hDesc,
-#aText > p:not(.about-label):not(.grad-line),
+#aText > p:not(.grad-line),
 #experience .exp-desc,
-#results .results-intro,
 #prGrid .pc .pd,
 #svGrid .sd,
 #faq .faq-item p {
@@ -3494,19 +3443,32 @@ main li .bul {
   color: var(--vi)
 }
 
-#aText ul {
-  margin: 0 0 22px
-}
-
 main h2,
 .sh-t {
   font-family: var(--dsp)
 }
 
 main#main-content h3 {
-  font-family: var(--dsp);
+  font-family: var(--body);
+  font-weight: 600;
   font-size: var(--h3-size);
   line-height: 1.4
+}
+
+.legal-content {
+  max-width: 720px
+}
+
+.legal-content p {
+  margin-bottom: 20px
+}
+
+.legal-content h3 {
+  margin: 36px 0 10px
+}
+
+.legal-content h3:first-of-type {
+  margin-top: 0
 }
 
 @media(max-width:900px) {
@@ -3555,6 +3517,11 @@ main#main-content h3 {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px
+  }
+
+  .exp-meta {
+    align-items: flex-start;
+    text-align: left
   }
 
   .exp-date {
@@ -3694,7 +3661,6 @@ main#main-content h3 {
   }
 
   main#main-content .ct-social-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px
   }
 
@@ -3702,11 +3668,6 @@ main#main-content h3 {
     min-height: 0;
     padding: 12px 6px;
     gap: 6px
-  }
-
-  #foot {
-    padding: 20px 66px calc(28px + env(safe-area-inset-bottom)) 16px;
-    overflow: visible
   }
 
   /* Keep the fixed control fully above mobile browser controls. */
@@ -3782,6 +3743,18 @@ main#main-content h3 {
   color: var(--vi);
   border-color: var(--vi);
   background: var(--v06)
+}
+
+.foot-links a.active {
+  color: var(--vi);
+  border-color: var(--vi);
+  background: var(--v06);
+  font-weight: 600
+}
+
+.up-arrow {
+  color: #34d399;
+  font-size: .7em
 }
 
 .foot-bar {
@@ -3891,12 +3864,6 @@ main#main-content h3 {
   }
 }
 
-@media(max-width:340px) {
-  main#main-content .ct-social-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-  }
-}
-
 /* Floating arrow: smaller and see-through so it doesn't hide card text. */
 @media(max-width:900px) {
   #btt {
@@ -3910,9 +3877,6 @@ main#main-content h3 {
     opacity: 1
   }
 
-  #btt.show.at-foot {
-    opacity: 0
-  }
 }
 
 /* Contact details: 2 columns on tablets so the email stays on one line. */
@@ -3928,34 +3892,13 @@ main#main-content h3 {
   pointer-events: none
 }
 
-/* Services on phones: give cards inner padding and make the icons readable. */
-@media(max-width:900px) {
-  main#main-content #svGrid .sc {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 8px 14px;
-    padding: 20px 18px
-  }
-
-  main#main-content #svGrid .si {
-    width: 40px;
-    height: 40px;
-    font-size: 1rem;
-    border-radius: 10px;
-    animation: none;
-    opacity: 1
-  }
-}
-
 #svGrid .si i {
-  font-size: 1.15rem;
+  font-size: 1rem;
   line-height: 1
 }
 
 @media(min-width:901px) {
   #services #svGrid .si {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
     animation: none;
     opacity: 1
   }
@@ -3965,17 +3908,28 @@ main#main-content h3 {
    (same rhythm as Project cards, so text doesn't look oversized). */
 @media(max-width:900px) {
   main#main-content #services #svGrid .sc {
+    display: grid;
     grid-template-columns: 36px minmax(0, 1fr);
     grid-template-areas: "icon title"
-      "description description";
-    gap: 12px 12px;
-    align-items: center
+      "description description"
+      "tags tags";
+    gap: 14px 12px;
+    align-items: center;
+    padding: 20px 18px
+  }
+
+  main#main-content #services #svGrid .exp-tags {
+    grid-area: tags
   }
 
   main#main-content #services #svGrid .si {
     grid-area: icon;
     width: 36px;
-    height: 36px
+    height: 36px;
+    font-size: 1rem;
+    border-radius: 10px;
+    animation: none;
+    opacity: 1
   }
 
   main#main-content #services #svGrid .si i {
@@ -4064,6 +4018,7 @@ main#main-content h3 {
   /* card titles */
   main#main-content .pt,
   main#main-content #svGrid .stt,
+  main#main-content #pcGrid .stt,
   main#main-content .faq-item summary,
   #experience .exp-hud h3 {
     font-size: 1rem;
@@ -4154,5 +4109,612 @@ main#main-content h3 {
 
   .foot-bar {
     font-size: .64rem
+  }
+}
+
+/* Legal/utility pages (privacy policy, terms): simple top bar instead of the
+   full-site sidebar nav, since its in-page section links don't apply here. */
+body.legal-page {
+  padding-left: 0
+}
+
+body.legal-page #hdr {
+  position: fixed;
+  inset: 0 0 auto 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 72px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--bdr);
+  border-radius: 0;
+  box-shadow: 0 4px 16px rgba(23, 43, 67, .06);
+  transform: none;
+  background: rgba(255, 255, 255, .94)
+}
+
+body.legal-page #hdr .side-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  margin-right: auto;
+  margin-left: 14px;
+  padding: 0;
+  border: 0
+}
+
+body.legal-page #hdr .side-brand span {
+  display: none
+}
+
+body.legal-page .legal-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: var(--tx2);
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: var(--surface-2);
+  border: 1px solid var(--bdr);
+  border-radius: 999px;
+  transition: color .18s, border-color .18s, background .18s
+}
+
+body.legal-page .legal-back:hover {
+  color: var(--vi);
+  border-color: var(--vi)
+}
+
+body.legal-page main#main-content {
+  padding-top: 72px
+}
+
+/* Footer link that leaves this page for another page, not an in-page anchor. */
+.foot-links a.foot-link-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vi);
+  cursor: pointer;
+  border-color: var(--bdr2)
+}
+
+@media(max-width:480px) {
+  body.legal-page .legal-back span {
+    display: none
+  }
+
+  body.legal-page #hdr .side-brand strong {
+    font-size: 1rem
+  }
+}
+
+/* Pricing */
+#pcGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px
+}
+
+#pcGrid .sc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 24px 22px
+}
+
+#pcGrid .stt {
+  color: var(--tx);
+  font-family: var(--body);
+  font-size: var(--h3-size);
+  font-weight: 600;
+  line-height: 1.4
+}
+
+#pcGrid .sd {
+  color: var(--tx-p);
+  font-family: var(--para);
+  font-size: var(--p-size);
+  line-height: 1.7
+}
+
+#pcGrid .package-list {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 4px
+}
+
+#pcGrid .package-list li {
+  position: relative;
+  display: block;
+  padding-left: 17px;
+  color: var(--tx-p);
+  font-family: var(--para);
+  font-size: var(--li-size);
+  line-height: 1.55
+}
+
+#pcGrid .package-list li::before {
+  position: absolute;
+  top: .68em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vi);
+  content: ''
+}
+
+#pcGrid .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--bdr)
+}
+
+#pcGrid .audit-addon {
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--bdr)
+}
+
+#pcGrid .audit-addon strong {
+  color: var(--vi);
+  font-family: var(--body);
+  font-weight: 600;
+  white-space: nowrap
+}
+
+#pcGrid .sv {
+  font-family: var(--body);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--vi)
+}
+
+#pcGrid .sl {
+  color: var(--tx2);
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .04em;
+  text-transform: uppercase
+}
+
+@media(min-width:901px) {
+  #pcGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+.quote-details {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--bdr)
+}
+
+.quote-details h3 {
+  margin-bottom: 10px
+}
+
+.quote-details > p {
+  color: var(--tx-p);
+  font-family: var(--para);
+  font-size: var(--p-size);
+  line-height: var(--p-leading)
+}
+
+.quote-details a {
+  color: var(--vi);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px
+}
+
+.quote-details ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+  margin: 18px 0
+}
+
+.quote-details li {
+  position: relative;
+  display: block;
+  padding-left: 18px;
+  color: var(--tx-p);
+  font-family: var(--para);
+  font-size: var(--li-size);
+  line-height: 1.6
+}
+
+.quote-details li::before {
+  position: absolute;
+  top: .72em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vi);
+  content: ''
+}
+
+.quote-details .quote-note {
+  color: var(--tx2)
+}
+
+/* Responsive consolidation: keep compact laptops and landscape tablets roomy,
+   then progressively simplify cards and controls on phones. */
+@media(min-width:901px) and (max-width:1240px) {
+  #hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 104px;
+    padding-bottom: 72px
+  }
+
+  #hero .hero-inner,
+  #hero .hero-panel {
+    width: 100%;
+    max-width: 760px;
+    justify-self: start
+  }
+
+  #hName {
+    font-size: clamp(4.5rem, 9vw, 6.5rem)
+  }
+}
+
+@media(min-width:901px) and (max-width:1100px) {
+  body {
+    padding-left: 0
+  }
+
+  #hdr {
+    top: 16px;
+    left: 50%;
+    width: calc(100% - 32px);
+    height: 64px;
+    padding: 0 16px 0 18px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateX(-50%);
+    border: 1px solid var(--bdr);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(23, 43, 67, .1)
+  }
+
+  #hdr .logo {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 3px
+  }
+
+  #hdr .side-brand,
+  #hdr .side-status,
+  #hdr #nav {
+    display: none
+  }
+
+  #hdr #tog {
+    display: flex
+  }
+
+  #drawer {
+    top: 88px;
+    right: 16px;
+    left: 16px;
+    border-radius: 14px
+  }
+
+  section[id] {
+    scroll-margin-top: 96px
+  }
+
+  #hero,
+  main#main-content > section {
+    padding-right: 32px;
+    padding-left: 32px
+  }
+
+  #foot {
+    padding-right: 32px;
+    padding-left: 32px
+  }
+}
+
+@media(max-width:700px) {
+  #prGrid .pc {
+    min-height: 0
+  }
+
+  #prGrid .pc-lead {
+    min-height: 0
+  }
+}
+
+@media(max-width:480px) {
+  #hdr {
+    top: 10px;
+    width: calc(100% - 20px)
+  }
+
+  #drawer {
+    top: 74px;
+    right: 10px;
+    left: 10px;
+    padding-right: 16px;
+    padding-left: 16px;
+    border-radius: 14px
+  }
+
+  #drawer.open {
+    max-height: calc(100dvh - 84px);
+    padding-right: 16px;
+    padding-left: 16px;
+    overflow-y: auto
+  }
+
+  #hStatus {
+    max-width: 100%;
+    white-space: normal
+  }
+
+  #hCta {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  #hCta .btn {
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35
+  }
+
+  main#main-content .ct-social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  main#main-content .ct-sb {
+    min-height: 48px
+  }
+
+  #prGrid .pc .pr {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 8px
+  }
+
+  #prGrid .pc .pb {
+    padding: 3px 6px;
+    font-size: .58rem
+  }
+
+  .foot-top {
+    gap: 16px;
+    padding-bottom: 20px
+  }
+
+  .foot-links {
+    gap: 6px
+  }
+
+  .foot-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px
+  }
+}
+
+@media(max-width:360px) {
+  #hero {
+    padding-right: 12px;
+    padding-left: 12px
+  }
+
+  main#main-content > section {
+    padding-right: 12px;
+    padding-left: 12px
+  }
+
+  #hCta {
+    grid-template-columns: 1fr
+  }
+
+  main#main-content .profile-img {
+    width: 64%
+  }
+
+  main#main-content .pc,
+  main#main-content .exp-hud,
+  main#main-content .sk-card {
+    padding: 13px
+  }
+}
+
+/* Targeted phone refinements: simplify services, progressively disclose long
+   skill lists, reduce price emphasis, and preserve readable status contrast. */
+.sk-more {
+  display: none
+}
+
+.section-intro {
+  margin: -20px 0 28px;
+  color: var(--tx-p);
+  font-family: var(--para);
+  font-size: var(--p-size);
+  line-height: var(--p-leading)
+}
+
+@media(max-width:480px) {
+  main#main-content #services #svGrid .sc {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "description" "tags";
+    align-items: start
+  }
+
+  main#main-content #services #svGrid .si {
+    display: none
+  }
+
+  #skills .sk-card:not(.skills-expanded) .sk-hud-item:nth-child(n+5),
+  #skills .sk-card:not(.skills-expanded) .sk-card-note {
+    display: none
+  }
+
+  #skills .sk-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 40px;
+    margin-top: 12px;
+    padding: 8px 13px;
+    color: var(--vi);
+    font-family: var(--mono);
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: var(--v06);
+    border: 1px solid var(--v15);
+    border-radius: 999px
+  }
+
+  #skills .sk-more:focus-visible {
+    outline: 2px solid var(--vi);
+    outline-offset: 2px
+  }
+
+}
+
+@media(max-width:260px) {
+  main#main-content > section {
+    padding-right: 8px;
+    padding-left: 8px
+  }
+
+}
+
+/* Pricing containment on phones: every text row must shrink inside the card. */
+@media(max-width:700px) {
+  #pricing {
+    overflow: hidden
+  }
+
+  #pricing #pcGrid {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  #pricing #pcGrid .sc {
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    gap: 12px;
+    padding: 16px;
+    overflow: hidden
+  }
+
+  #pricing #pcGrid .stt,
+  #pricing #pcGrid .sd,
+  #pricing #pcGrid .package-list,
+  #pricing #pcGrid .package-list li,
+  #pricing #pcGrid .price,
+  #pricing #pcGrid .sv,
+  #pricing #pcGrid .sl {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal
+  }
+
+  #pricing #pcGrid .price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding-top: 10px;
+    overflow: hidden
+  }
+
+  #pricing #pcGrid .package-list {
+    gap: 7px
+  }
+
+  #pricing #pcGrid .package-list li {
+    padding-left: 15px;
+    font-size: .85rem;
+    line-height: 1.5
+  }
+
+  #pricing #pcGrid .sv {
+    font-size: .95rem;
+    line-height: 1.35
+  }
+
+  #pricing #pcGrid .sl {
+    margin-top: 0;
+    font-size: .58rem
+  }
+
+  .quote-details {
+    margin-top: 24px;
+    padding-top: 22px
+  }
+
+  .quote-details ul {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin: 15px 0
+  }
+}
+
+/* On phones the process panel is intentionally hidden, so the remaining hero
+   uses its natural content height instead of leaving an empty full-screen shell. */
+@media(max-width:640px) {
+  #hero {
+    min-height: 0;
+    grid-template-rows: auto;
+    align-items: start;
+    padding-top: 88px;
+    padding-bottom: 52px
+  }
+
+  #hero .hero-inner {
+    width: 100%;
+    margin: 0
+  }
+
+  #hero .sys-badge {
+    display: none
+  }
+
+  .section-intro {
+    margin: -4px 0 22px
+  }
+}
+
+@media(max-width:640px) and (max-height:600px) {
+  #hero {
+    padding-top: 76px;
+    padding-bottom: 36px
   }
 }
