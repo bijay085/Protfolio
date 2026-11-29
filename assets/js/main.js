@@ -6,7 +6,7 @@ const LT768 = window.matchMedia('(max-width: 767.98px)').matches;
 const LT1080 = window.matchMedia('(max-width: 1079.98px)').matches;
 document.addEventListener('visibilitychange',()=>{ paused = document.hidden; });
 
-const sectionOrder = ['about','services','results','experience','skills','projects','pricing','faq','contact'];
+const sectionOrder = ['about','services','benefits','results','experience','skills','projects','pricing','faq','contact'];
 
 /* ── spine draw on scroll ── */
 function initSpineDraw(){
@@ -27,9 +27,6 @@ function initSpineDraw(){
 initSpineDraw();
 initTW();
 initReveal();
-initExperienceReadMore();
-initAboutReadMore();
-initSkillsSeeMore();
 initToggle();
 initSectionBg();
 initGlitchPulse();
@@ -37,71 +34,6 @@ initMagnetic();
 initCursorTrail();
 updateNPTime();
 setInterval(updateNPTime, 1000);
-
-/* ── compact mobile skill groups ── */
-function initSkillsSeeMore(){
-  document.querySelectorAll('#skills .sk-card').forEach((card,index)=>{
-    const items=card.querySelectorAll('.sk-hud-item');
-    if(items.length<=4 || card.querySelector('.sk-more')) return;
-
-    const button=document.createElement('button');
-    button.type='button';
-    button.className='sk-more';
-    button.setAttribute('aria-expanded','false');
-    button.setAttribute('aria-label',`Show all skills in group ${index+1}`);
-    button.textContent='See more';
-    card.querySelector('.sk-hud-items').after(button);
-
-    button.addEventListener('click',()=>{
-      const expanded=card.classList.toggle('skills-expanded');
-      button.setAttribute('aria-expanded',String(expanded));
-      button.setAttribute('aria-label',`${expanded?'Hide extra':'Show all'} skills in group ${index+1}`);
-      button.textContent=expanded?'See less':'See more';
-    });
-  });
-}
-
-/* ── mobile Experience summaries ── */
-function initExperienceReadMore(){
-  document.querySelectorAll('#experience .exp-hud').forEach(card=>{
-    if(card.querySelector('.exp-more')) return;
-    const desc=card.querySelector('.exp-desc');
-    const bullets=card.querySelector('.exp-bullets');
-    if(!desc || (!bullets && desc.textContent.trim().length<150)) return;
-
-    const button=document.createElement('button');
-    button.type='button';
-    button.className='exp-more';
-    button.setAttribute('aria-expanded','false');
-    button.textContent='Read more';
-    card.append(button);
-
-    button.addEventListener('click',()=>{
-      const expanded=card.classList.toggle('is-expanded');
-      button.setAttribute('aria-expanded',String(expanded));
-      button.textContent=expanded?'Show less':'Read more';
-    });
-  });
-}
-
-/* ── mobile About summary ── */
-function initAboutReadMore(){
-  const about=document.querySelector('#aText');
-  if(!about || about.querySelector('.about-more')) return;
-
-  const button=document.createElement('button');
-  button.type='button';
-  button.className='about-more';
-  button.setAttribute('aria-expanded','false');
-  button.textContent='Read more';
-  about.append(button);
-
-  button.addEventListener('click',()=>{
-    const expanded=about.classList.toggle('is-expanded');
-    button.setAttribute('aria-expanded',String(expanded));
-    button.textContent=expanded?'Show less':'Read more';
-  });
-}
 
 /* live Nepal time */
 function updateNPTime(){

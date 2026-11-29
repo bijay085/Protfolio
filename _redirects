@@ -1,3 +1,5 @@
 # The old direct-deploy build exposed a generated /dist directory.
 # Keep that legacy artifact out of the public URL space.
 /dist/* /404.html 404!
+# The repository README is for GitHub, not a public page of the site.
+/README.md /404.html 404!
