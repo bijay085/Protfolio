@@ -11,7 +11,7 @@
   --vi: #2457e6;
   --cc: #2457e6;
   --cy: #07797d;
-  --pk: #d64a75;
+  --pk: #b8365f;
   --v06: rgba(36, 87, 230, .06);
   --v15: rgba(36, 87, 230, .15);
   --c06: rgba(8, 127, 131, .06);
@@ -289,7 +289,7 @@ h2.sh-t {
 
 #nav a:hover {
   border-color: rgba(59, 130, 246, .3);
-  box-shadow: 0 0 12px rgba(59, 130, 246, .12)
+  box-shadow: none
 }
 
 #nav a.active {
@@ -361,7 +361,7 @@ h2.sh-t {
 
 #drawer a {
   font-family: var(--mono);
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--tx2);
@@ -443,7 +443,7 @@ section::after {
 
 .sys-badge {
   margin-left: 8px;
-  font-size: .68rem;
+  font-size: .75rem;
   border: 1px solid var(--c15);
   padding: 1px 5px;
   letter-spacing: .1em;
@@ -454,107 +454,6 @@ section::after {
   flex-direction: column;
   justify-content: center;
   overflow: hidden
-}
-
-#hero::before {
-  left: 24px;
-  opacity: .3
-}
-
-#hero::after {
-  bottom: 36px;
-  right: 24px;
-  width: 32px;
-  height: 32px;
-  border-bottom: 1px solid var(--cy);
-  border-right: 1px solid var(--cy);
-  opacity: .3
-}
-
-#heroGeo,
-#heroGeo2,
-#heroGeo3,
-#heroGeo4,
-#heroGeo5,
-#heroGeo6,
-#heroGeo7,
-#heroGeo8,
-#heroGeo9 {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0
-}
-
-#heroGeo {
-  top: 5%;
-  right: 2%;
-  width: 260px;
-  height: 260px;
-  opacity: .85
-}
-
-#heroGeo2 {
-  top: 30%;
-  right: 18%;
-  width: 180px;
-  height: 180px;
-  opacity: .55
-}
-
-#heroGeo3 {
-  top: 10%;
-  right: 20%;
-  width: 150px;
-  height: 150px;
-  opacity: .45
-}
-
-#heroGeo4 {
-  top: 55%;
-  right: 5%;
-  width: 160px;
-  height: 160px;
-  opacity: .5
-}
-
-#heroGeo5 {
-  top: 70%;
-  right: 22%;
-  width: 130px;
-  height: 130px;
-  opacity: .4
-}
-
-#heroGeo6 {
-  top: 45%;
-  right: 32%;
-  width: 140px;
-  height: 140px;
-  opacity: .38
-}
-
-#heroGeo7 {
-  top: 80%;
-  right: 8%;
-  width: 120px;
-  height: 120px;
-  opacity: .35
-}
-
-#heroGeo8 {
-  top: 20%;
-  right: 38%;
-  width: 110px;
-  height: 110px;
-  opacity: .3
-}
-
-#heroGeo9 {
-  top: 62%;
-  right: 42%;
-  width: 100px;
-  height: 100px;
-  opacity: .28
 }
 
 .hero-inner {
@@ -573,8 +472,7 @@ section::after {
   content: '';
   width: 5px;
   height: 5px;
-  border-radius: 50%;
-  animation: pulse 2s ease-in-out infinite
+  border-radius: 50%
 }
 
 #hName {
@@ -620,7 +518,7 @@ section::after {
 
 .btn-solid:hover {
   opacity: .82;
-  box-shadow: 0 0 26px rgba(59, 130, 246, .5)
+  box-shadow: none
 }
 
 .btn-line {
@@ -755,17 +653,17 @@ section::after {
   height: 10px;
   border-radius: 50%;
   background: var(--vi);
-  box-shadow: 0 0 8px rgba(59, 130, 246, .5)
+  box-shadow: none
 }
 
 .exp-tl-dot.cy {
   background: var(--cy);
-  box-shadow: 0 0 8px rgba(103, 232, 249, .5)
+  box-shadow: none
 }
 
 .exp-tl-dot.pk {
   background: #f472b6;
-  box-shadow: 0 0 8px rgba(244, 114, 182, .5)
+  box-shadow: none
 }
 
 @media(max-width:768px) {
@@ -857,7 +755,7 @@ section::after {
 
 .exp-date {
   font-size: .78rem;
-  letter-spacing: .06em
+  letter-spacing: .04em
 }
 
 .exp-co {
@@ -869,7 +767,7 @@ section::after {
 }
 
 .exp-hud.pk .exp-co {
-  color: #f472b6
+  color: var(--pk)
 }
 
 .exp-desc {
@@ -889,7 +787,7 @@ section::after {
 
 .etag {
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .75rem;
   letter-spacing: .08em;
   text-transform: uppercase;
   padding: 4px 10px;
@@ -915,7 +813,7 @@ section::after {
   overflow: hidden;
   border: 1px solid var(--bdr);
   border-radius: 16px;
-  box-shadow: 0 10px 24px rgba(23, 43, 67, .045)
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .045)
 }
 
 #faq .faq-item:hover,
@@ -975,7 +873,7 @@ section::after {
     background: transparent;
     color: var(--vi);
     font-family: var(--mono);
-    font-size: .68rem;
+    font-size: .75rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -988,16 +886,16 @@ section::after {
     transition: transform .2s ease;
   }
 
-  #experience .exp-hud.is-expanded .exp-more::after {
+  #experience .exp-hud:has(.more-toggle:checked) .exp-more::after {
     transform: rotate(180deg);
   }
 
-  #experience .exp-hud:not(.is-expanded) .exp-bullets,
-  #experience .exp-hud:not(.is-expanded) .exp-tags {
+  #experience .exp-hud:not(:has(.more-toggle:checked)) .exp-bullets,
+  #experience .exp-hud:not(:has(.more-toggle:checked)) .exp-tags {
     display: none;
   }
 
-  #experience .exp-hud:not(.is-expanded) .exp-desc {
+  #experience .exp-hud:not(:has(.more-toggle:checked)) .exp-desc {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
@@ -1013,7 +911,7 @@ section::after {
     background: transparent;
     color: var(--vi);
     font-family: var(--mono);
-    font-size: .68rem;
+    font-size: .75rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -1026,17 +924,17 @@ section::after {
     transition: transform .2s ease;
   }
 
-  #about #aText:not(.is-expanded) > p:nth-of-type(n+2),
-  #about #aText:not(.is-expanded) > .grad-line {
+  #about #aText:not(:has(> .more-toggle:checked)) > p:nth-of-type(n+2),
+  #about #aText:not(:has(> .more-toggle:checked)) > .grad-line {
     display: none;
   }
 
-  #about #aText.is-expanded .about-more::after {
+  #about #aText:has(> .more-toggle:checked) .about-more::after {
     transform: rotate(180deg);
   }
 
   /* Collapsed: show only the first 4 lines so "Read more" sits higher. */
-  #about #aText:not(.is-expanded) > p:first-of-type {
+  #about #aText:not(:has(> .more-toggle:checked)) > p:first-of-type {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
@@ -1130,7 +1028,7 @@ section::after {
 .work-tree-code {
   color: var(--vi);
   font-family: var(--mono);
-  font-size: .62rem;
+  font-size: .75rem;
   letter-spacing: .14em;
   line-height: 1.3;
   text-transform: uppercase
@@ -1183,7 +1081,7 @@ section::after {
 }
 
 .sk-hud-item {
-  font-size: .72rem;
+  font-size: .75rem;
   font-family: var(--mono);
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -1204,7 +1102,7 @@ section::after {
 }
 
 .sk-icon {
-  font-size: .72rem;
+  font-size: .75rem;
   margin-right: 6px;
   opacity: .6;
   color: var(--cc);
@@ -1306,7 +1204,7 @@ section::after {
 .pb {
   flex-shrink: 0;
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .75rem;
   letter-spacing: .07em;
   text-transform: uppercase;
   padding: 3px 9px;
@@ -1333,7 +1231,7 @@ section::after {
 
 .pb.wip {
   background: rgba(251, 191, 36, .07);
-  color: #fbbf24;
+  color: #8a5a00;
   border: 1px solid rgba(251, 191, 36, .2)
 }
 
@@ -1350,7 +1248,7 @@ section::after {
 
 .tg {
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .75rem;
   letter-spacing: .08em;
   text-transform: uppercase;
   padding: 4px 10px;
@@ -1375,7 +1273,7 @@ section::after {
   gap: 5px;
   font-family: var(--mono);
   font-size: .75rem;
-  letter-spacing: .06em
+  letter-spacing: .04em
 }
 
 .pl.lk {
@@ -1441,15 +1339,11 @@ section::after {
 }
 
 .si {
-  width: 32px;
-  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--v15);
   font-size: .76rem;
   transition: all .18s;
-  border-radius: 8px;
   animation: siIdle 3s ease-in-out infinite;
   will-change: opacity
 }
@@ -1466,9 +1360,7 @@ section::after {
 }
 
 .sc:hover .si {
-  background: var(--v15);
-  color: var(--vi);
-  border-color: var(--vi)
+  color: var(--vi)
 }
 
 .stt {
@@ -1536,8 +1428,7 @@ section::after {
   border-radius: 50%;
   background: #34d399;
   flex-shrink: 0;
-  animation: ctPulse 1.4s ease-in-out infinite;
-  box-shadow: 0 0 6px #34d399
+  box-shadow: none
 }
 
 @keyframes ctPulse {
@@ -1572,7 +1463,7 @@ section::after {
 
 .ct-sb-name {
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--tx2);
@@ -1594,7 +1485,14 @@ section::after {
   pointer-events: none;
   z-index: 9999;
   will-change: transform, opacity;
-  box-shadow: 0 0 6px var(--vi)
+  box-shadow: none
+}
+
+/* Desktop mouse trail only; a resized desktop preview keeps the dots, so hide them at phone widths. */
+@media(max-width:767px) {
+  .cur-dot {
+    display: none
+  }
 }
 
 #btt {
@@ -1609,7 +1507,7 @@ section::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: .7rem;
+  font-size: .75rem;
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
@@ -1950,14 +1848,6 @@ section {
     min-width: 0
   }
 
-  #heroGeo {
-    width: 160px;
-    height: 160px;
-    opacity: .5;
-    right: -20px;
-    top: 10px
-  }
-
   #hStatus {
     flex-wrap: wrap
   }
@@ -1980,7 +1870,7 @@ section {
   }
 
   .ct-val {
-    font-size: .72rem;
+    font-size: .75rem;
     max-width: 100%;
     gap: 4px
   }
@@ -1990,15 +1880,15 @@ section {
   }
 
   .ct-label {
-    font-size: .72rem
+    font-size: .75rem
   }
 
   .tg {
-    font-size: .64rem
+    font-size: .75rem
   }
 
   .pl {
-    font-size: .68rem
+    font-size: .75rem
   }
 }
 
@@ -2206,7 +2096,7 @@ section {
   gap: 4px;
   padding: 14px 16px;
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .75rem;
   line-height: 1.55
 }
 
@@ -2292,10 +2182,6 @@ section {
 }
 
 @media(min-width:768px) {
-  #ctInfoBar .ct-field:last-child {
-    grid-column: span 2
-  }
-
   .results-grid,
   .faq-grid {
     grid-template-columns: repeat(2, 1fr)
@@ -2324,7 +2210,7 @@ body {
   transform: translateX(-50%);
   background: rgba(255, 255, 255, .9);
   border: 1px solid rgba(185, 200, 216, .9);
-  box-shadow: 0 12px 32px rgba(23, 43, 67, .1)
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .1)
 }
 
 .logo {
@@ -2344,7 +2230,7 @@ body {
   border-radius: 10px;
   color: var(--tx2);
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .75rem;
   font-weight: 500;
   letter-spacing: .08em;
   transition: color .18s, background .18s, transform .18s
@@ -2359,7 +2245,7 @@ body {
 #nav a.active {
   color: #fff;
   background: var(--vi);
-  box-shadow: 0 6px 16px rgba(36, 87, 230, .22)
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .14)
 }
 
 #tog span {
@@ -2369,7 +2255,7 @@ body {
 #drawer {
   background: rgba(255, 255, 255, .98);
   border: 1px solid var(--bdr);
-  box-shadow: 0 14px 30px rgba(23, 43, 67, .12)
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .12)
 }
 
 #hero {
@@ -2378,24 +2264,8 @@ body {
   gap: clamp(44px, 8vw, 130px);
   align-items: center;
   padding: 148px max(24px, calc((100% - 1320px) / 2)) 96px;
-  background: linear-gradient(120deg, rgba(255, 255, 255, .94), rgba(239, 244, 250, .78)),
-    var(--bg);
+  background: #fafbfc;
   border-bottom: 1px solid var(--bdr)
-}
-
-#hero::before {
-  top: 20%;
-  right: 4%;
-  width: 460px;
-  height: 460px;
-  border: 1px solid rgba(36, 87, 230, .14);
-  border-radius: 50%;
-  box-shadow: 0 0 0 38px rgba(36, 87, 230, .025), 0 0 0 76px rgba(36, 87, 230, .018)
-}
-
-.hero-grid,
-#hero canvas {
-  display: none
 }
 
 .hero-inner {
@@ -2405,13 +2275,11 @@ body {
 
 #hStatus {
   display: inline-flex;
-  padding: 7px 11px;
+  padding: 0;
   color: var(--cy);
-  background: #e8f6f5;
-  border: 1px solid #b8e2df;
-  border-radius: 999px;
-  font-size: .67rem;
-  letter-spacing: .08em
+  font-size: .75rem;
+  letter-spacing: .02em;
+  text-transform: none
 }
 
 #hStatus::before {
@@ -2444,7 +2312,7 @@ body {
   margin-bottom: 22px;
   color: var(--pk);
   font-size: .78rem;
-  letter-spacing: .12em
+  letter-spacing: .04em
 }
 
 .caret {
@@ -2462,10 +2330,10 @@ body {
 
 .btn {
   min-height: 44px;
-  padding: 11px 17px;
+  padding: 11px 13px;
   border-radius: 10px;
   font-family: var(--mono);
-  font-size: .69rem;
+  font-size: .75rem;
   letter-spacing: .06em
 }
 
@@ -2473,7 +2341,7 @@ body {
   color: #fff;
   background: var(--vi);
   border-color: var(--vi);
-  box-shadow: 0 10px 20px rgba(36, 87, 230, .2)
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .12)
 }
 
 .btn-line {
@@ -2493,15 +2361,6 @@ body {
   border: 1px solid var(--bdr2)
 }
 
-.hero-panel::before {
-  position: absolute;
-  top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--vi), var(--cy));
-  content: '';
-  right: 0;
-  left: 0
-}
 
 main#main-content {
   background: var(--bg)
@@ -2574,7 +2433,7 @@ main#main-content > section {
   border: 1px solid var(--bdr);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(23, 43, 67, .06)
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .06)
 }
 
 .stat {
@@ -2594,7 +2453,7 @@ main#main-content > section {
 
 .sl {
   color: var(--tx3);
-  font-size: .61rem;
+  font-size: .75rem;
   letter-spacing: .07em
 }
 
@@ -2632,7 +2491,7 @@ main#main-content > section {
   background: #fff;
   border-color: var(--bdr);
   border-radius: 18px;
-  box-shadow: 0 12px 30px rgba(23, 43, 67, .06)
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .06)
 }
 
 .pc:hover,
@@ -2640,7 +2499,7 @@ main#main-content > section {
 .ct-sb:hover {
   background: #fff;
   border-color: var(--vi);
-  box-shadow: 0 18px 38px rgba(23, 43, 67, .1);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .1);
   transform: translateY(-4px)
 }
 
@@ -2687,9 +2546,7 @@ main#main-content > section {
 }
 
 .si {
-  color: var(--vi);
-  background: #eef3ff;
-  border-color: #c8d5ff
+  color: var(--vi)
 }
 
 .faq-item summary {
@@ -2834,7 +2691,7 @@ main#main-content > section {
 .sk-card-count {
   flex: 0 0 auto;
   font-family: var(--mono);
-  font-size: .66rem;
+  font-size: .75rem;
   letter-spacing: .08em;
   text-transform: uppercase
 }
@@ -2866,14 +2723,14 @@ main#main-content > section {
 
 .sk-card-note span {
   font-family: var(--mono);
-  font-size: .64rem;
+  font-size: .75rem;
   letter-spacing: .12em;
   text-transform: uppercase
 }
 
 .sk-card-note strong {
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 500;
   letter-spacing: .04em;
   text-align: right;
@@ -2914,13 +2771,13 @@ main#main-content > section {
 #skBody .sk-card-seo {
   background: #fff;
   border-color: var(--bdr);
-  box-shadow: 0 12px 30px rgba(23, 43, 67, .06)
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .06)
 }
 
 #skBody .sk-card:hover {
   background: #fff;
   border-color: var(--vi);
-  box-shadow: 0 18px 38px rgba(23, 43, 67, .1)
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .1)
 }
 
 #skBody .sk-card .sk-hud-item {
@@ -2967,7 +2824,7 @@ main#main-content > section {
     justify-content: flex-start;
     transform: none;
     border-bottom: 0;
-    box-shadow: 12px 0 32px rgba(23, 43, 67, .06)
+    box-shadow: 12px 0 32px rgba(0, 0, 0, .06)
   }
 
   #hdr .logo {
@@ -2991,7 +2848,7 @@ main#main-content > section {
   .side-brand span {
     color: var(--tx3);
     font-family: var(--mono);
-    font-size: .6rem;
+    font-size: .75rem;
     letter-spacing: .1em
   }
 
@@ -3037,7 +2894,7 @@ main#main-content > section {
     padding: 13px 0 0;
     color: var(--tx3);
     font-family: var(--mono);
-    font-size: .62rem;
+    font-size: .75rem;
     line-height: 1.55
   }
 
@@ -3108,7 +2965,7 @@ main#main-content > section {
   color: var(--vi);
   margin: 18px 0 0;
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 500;
   letter-spacing: .04em;
   line-height: 1.7
@@ -3166,7 +3023,7 @@ main#main-content > section {
     padding: 4px;
     border: 1px solid var(--bdr2);
     background: linear-gradient(145deg, #102542, #eaf1fb);
-    box-shadow: 0 8px 18px rgba(23, 43, 67, .08)
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .08)
   }
 
   #hdr .logo img {
@@ -3188,9 +3045,9 @@ main#main-content > section {
 
 #experience .exp-co {
   font-family: var(--mono);
-  font-size: .74rem;
+  font-size: .75rem;
   font-weight: 500;
-  letter-spacing: .12em
+  letter-spacing: .04em
 }
 
 /* Skills: four equal groups in a 2x2 grid (one column on phones). */
@@ -3226,12 +3083,12 @@ main#main-content > section {
   flex-direction: column;
   padding: 24px 24px 22px;
   border: 1px solid var(--bdr);
-  box-shadow: 0 12px 28px rgba(23, 43, 67, .055)
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .055)
 }
 
 #prGrid .pc:hover {
   border-color: var(--vi);
-  box-shadow: 0 18px 36px rgba(36, 87, 230, .1)
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .06)
 }
 
 #prGrid .pc-lead {
@@ -3251,7 +3108,7 @@ main#main-content > section {
 #prGrid .pc-index {
   color: var(--vi);
   font-family: var(--mono);
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .08em;
   line-height: 1.7
 }
@@ -3320,12 +3177,12 @@ main#main-content > section {
 
   #experience .exp-date {
     display: block;
-    font-size: .7rem
+    font-size: .75rem
   }
 
   #experience .exp-co {
     margin-bottom: 8px;
-    font-size: .68rem
+    font-size: .75rem
   }
 
   #experience .exp-desc {
@@ -3463,11 +3320,15 @@ main#main-content h3 {
   margin-bottom: 20px
 }
 
-.legal-content h3 {
-  margin: 36px 0 10px
+.legal-content h2 {
+  margin: 36px 0 10px;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: var(--h3-size);
+  line-height: 1.4
 }
 
-.legal-content h3:first-of-type {
+.legal-content h2:first-of-type {
   margin-top: 0
 }
 
@@ -3486,7 +3347,7 @@ main#main-content h3 {
   padding: 28px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 18px 48px rgba(29, 53, 83, .1);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .1);
   overflow: hidden
 }
 
@@ -3525,15 +3386,15 @@ main#main-content h3 {
   }
 
   .exp-date {
-    font-size: .74rem
+    font-size: .75rem
   }
 
   #experience .exp-co {
-    font-size: .72rem
+    font-size: .75rem
   }
 
   .etag {
-    font-size: .66rem;
+    font-size: .75rem;
     padding: 3px 7px
   }
 
@@ -3542,7 +3403,7 @@ main#main-content h3 {
   }
 
   .sl {
-    font-size: .66rem
+    font-size: .75rem
   }
 }
 
@@ -3552,7 +3413,7 @@ main#main-content h3 {
   }
 
   .sl {
-    font-size: .6rem
+    font-size: .75rem
   }
 }
 
@@ -3566,7 +3427,7 @@ main#main-content h3 {
 
   #hStatus {
     padding: 6px 10px;
-    font-size: .64rem
+    font-size: .75rem
   }
 
   #hName {
@@ -3586,12 +3447,6 @@ main#main-content h3 {
 
   #hCta .btn {
     justify-content: center
-  }
-
-  /* decorative process diagram: skip on phones to keep the first screen tight */
-
-  #hero .hero-panel {
-    display: none
   }
 
   main#main-content > section {
@@ -3728,7 +3583,7 @@ main#main-content h3 {
 .foot-links a {
   padding: 8px 14px;
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .75rem;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--tx2);
@@ -3764,7 +3619,7 @@ main#main-content h3 {
   gap: 16px;
   padding-top: 20px;
   font-family: var(--mono);
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--tx3)
@@ -3906,15 +3761,36 @@ main#main-content h3 {
 
 /* Services on phones: icon beside the title, description full card width
    (same rhythm as Project cards, so text doesn't look oversized). */
+main#main-content #services #svGrid .sc {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-areas: "icon title"
+    "description description"
+    "tags tags";
+  gap: 14px 12px;
+  align-items: center
+}
+
+main#main-content #services #svGrid .si {
+  grid-area: icon
+}
+
+main#main-content #services #svGrid .stt {
+  grid-area: title;
+  margin: 0
+}
+
+main#main-content #services #svGrid .sd {
+  grid-area: description;
+  margin: 0
+}
+
+main#main-content #services #svGrid .exp-tags {
+  grid-area: tags
+}
+
 @media(max-width:900px) {
   main#main-content #services #svGrid .sc {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    grid-template-areas: "icon title"
-      "description description"
-      "tags tags";
-    gap: 14px 12px;
-    align-items: center;
     padding: 20px 18px
   }
 
@@ -3924,10 +3800,7 @@ main#main-content h3 {
 
   main#main-content #services #svGrid .si {
     grid-area: icon;
-    width: 36px;
-    height: 36px;
     font-size: 1rem;
-    border-radius: 10px;
     animation: none;
     opacity: 1
   }
@@ -3973,7 +3846,7 @@ main#main-content h3 {
   }
 
   #hRole {
-    font-size: .72rem
+    font-size: .75rem
   }
 
   #hDesc {
@@ -3988,7 +3861,7 @@ main#main-content h3 {
   #hCta .btn {
     min-height: 40px;
     padding: 8px 10px;
-    font-size: .66rem
+    font-size: .75rem
   }
 
   /* sections + headings */
@@ -4047,19 +3920,13 @@ main#main-content h3 {
     border-radius: 14px
   }
 
-  main#main-content #services #svGrid .si {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px
-  }
-
   main#main-content #services #svGrid .si i {
     font-size: .9rem
   }
 
   main#main-content .sk-hud-item {
     padding: 3px 9px;
-    font-size: .74rem
+    font-size: .75rem
   }
 
   main#main-content .faq-item summary {
@@ -4104,11 +3971,11 @@ main#main-content h3 {
 
   .foot-links a {
     padding: 6px 11px;
-    font-size: .66rem
+    font-size: .75rem
   }
 
   .foot-bar {
-    font-size: .64rem
+    font-size: .75rem
   }
 }
 
@@ -4130,7 +3997,7 @@ body.legal-page #hdr {
   border: 0;
   border-bottom: 1px solid var(--bdr);
   border-radius: 0;
-  box-shadow: 0 4px 16px rgba(23, 43, 67, .06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
   transform: none;
   background: rgba(255, 255, 255, .94)
 }
@@ -4157,7 +4024,7 @@ body.legal-page .legal-back {
   padding: 10px 16px;
   color: var(--tx2);
   font-family: var(--mono);
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .06em;
   text-transform: uppercase;
   cursor: pointer;
@@ -4286,7 +4153,7 @@ body.legal-page main#main-content {
 #pcGrid .sl {
   color: var(--tx2);
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .75rem;
   letter-spacing: .04em;
   text-transform: uppercase
 }
@@ -4393,7 +4260,7 @@ body.legal-page main#main-content {
     transform: translateX(-50%);
     border: 1px solid var(--bdr);
     border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(23, 43, 67, .1)
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .1)
   }
 
   #hdr .logo {
@@ -4499,7 +4366,7 @@ body.legal-page main#main-content {
 
   #prGrid .pc .pb {
     padding: 3px 6px;
-    font-size: .58rem
+    font-size: .75rem
   }
 
   .foot-top {
@@ -4569,8 +4436,8 @@ body.legal-page main#main-content {
     display: none
   }
 
-  #skills .sk-card:not(.skills-expanded) .sk-hud-item:nth-child(n+5),
-  #skills .sk-card:not(.skills-expanded) .sk-card-note {
+  #skills .sk-card:not(:has(.more-toggle:checked)) .sk-hud-item:nth-child(n+5),
+  #skills .sk-card:not(:has(.more-toggle:checked)) .sk-card-note {
     display: none
   }
 
@@ -4584,7 +4451,7 @@ body.legal-page main#main-content {
     padding: 8px 13px;
     color: var(--vi);
     font-family: var(--mono);
-    font-size: .68rem;
+    font-size: .75rem;
     font-weight: 500;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -4672,7 +4539,7 @@ body.legal-page main#main-content {
 
   #pricing #pcGrid .sl {
     margin-top: 0;
-    font-size: .58rem
+    font-size: .75rem
   }
 
   .quote-details {
@@ -4726,11 +4593,7 @@ body.legal-page main#main-content {
   display: grid;
   grid-template-rows: auto 1fr auto;
   color: var(--tx);
-  background:
-    linear-gradient(rgba(36, 87, 230, .035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(36, 87, 230, .035) 1px, transparent 1px),
-    var(--bg);
-  background-size: 48px 48px
+  background: var(--bg)
 }
 
 .error-header,
@@ -4768,7 +4631,7 @@ body.legal-page main#main-content {
 .error-brand small {
   color: var(--tx2);
   font-family: var(--mono);
-  font-size: .6rem;
+  font-size: .75rem;
   letter-spacing: .08em
 }
 
@@ -4787,7 +4650,7 @@ body.legal-page main#main-content {
   border: 1px solid var(--bdr);
   border-radius: 24px;
   background: rgba(255, 255, 255, .94);
-  box-shadow: 0 24px 70px rgba(19, 34, 56, .1)
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .08)
 }
 
 .error-code {
@@ -4805,7 +4668,7 @@ body.legal-page main#main-content {
   margin-bottom: 12px;
   color: var(--cy);
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .75rem;
   letter-spacing: .16em
 }
 
@@ -4922,7 +4785,7 @@ body.legal-page main#main-content {
   padding-bottom: 24px;
   color: var(--tx2);
   font-family: var(--mono);
-  font-size: .62rem;
+  font-size: .75rem;
   letter-spacing: .08em
 }
 
@@ -4968,4 +4831,134 @@ body.legal-page main#main-content {
   .error-actions a {
     transition: none
   }
+}
+
+/* H1 keyword line under the name; same mono label voice as the hero status. */
+#hName .n3 {
+  display: block;
+  margin-top: .9rem;
+  color: var(--cy);
+  font-family: var(--mono);
+  font-size: clamp(.8rem, 1.3vw, 1rem);
+  font-weight: 500;
+  letter-spacing: .14em;
+  line-height: 1.4
+}
+
+/* Case studies: CSS-only show more on phones (checkbox + label, no JS).
+   Desktop always shows the full list; the toggle only exists under 640px. */
+.cs-toggle,
+.cs-more {
+  display: none
+}
+
+@media(max-width:640px) {
+  .case-study .cs-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap
+  }
+
+  .case-study .cs-body {
+    display: none
+  }
+
+  .case-study .cs-toggle:checked ~ .cs-body {
+    display: grid
+  }
+
+  /* Partial lists (Industries): first 2 items stay visible, the rest open on tap. */
+  .case-study .cs-toggle:not(:checked) ~ .cs-partial li:nth-child(n+3) {
+    display: none
+  }
+
+  .case-study .cs-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: 12px;
+    padding: 8px 13px;
+    color: var(--vi);
+    font-family: var(--mono);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: var(--v06);
+    border: 1px solid var(--v15);
+    border-radius: 999px
+  }
+
+  .case-study .cs-less,
+  .case-study .cs-toggle:checked ~ .cs-more .cs-show {
+    display: none
+  }
+
+  .case-study .cs-toggle:checked ~ .cs-more .cs-less {
+    display: inline
+  }
+
+  .case-study .cs-toggle:focus-visible ~ .cs-more {
+    outline: 2px solid var(--vi);
+    outline-offset: 2px
+  }
+}
+
+/* Show-more toggles for About, Experience and Skills: checkbox + label in the HTML,
+   so the hidden text is always in the page markup and no JS is needed. */
+.more-toggle,
+.more-hide {
+  display: none
+}
+
+.more-toggle:checked + label .more-show {
+  display: none
+}
+
+.more-toggle:checked + label .more-hide {
+  display: inline
+}
+
+.more-toggle:focus-visible + label {
+  outline: 2px solid var(--vi);
+  outline-offset: 2px
+}
+
+@media(max-width:900px) {
+  #experience .more-toggle,
+  #about .more-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap
+  }
+}
+
+@media(max-width:480px) {
+  #skills .more-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap
+  }
+}
+
+/* Benefits list as its own section: no divider directly under the section heading. */
+#benefits .results-outcomes {
+  margin-top: 0;
+  border-top: 0
 }
