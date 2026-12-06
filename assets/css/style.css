@@ -503,6 +503,13 @@ section::after {
   flex-wrap: wrap
 }
 
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -4181,7 +4188,7 @@ body.legal-page main#main-content {
   line-height: var(--p-leading)
 }
 
-.quote-details a {
+.quote-details a:not(.btn) {
   color: var(--vi);
   font-weight: 600;
   text-decoration: underline;
@@ -4860,7 +4867,7 @@ body.legal-page main#main-content {
     height: 1px;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
     white-space: nowrap
   }
 
@@ -4939,7 +4946,7 @@ body.legal-page main#main-content {
     height: 1px;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
     white-space: nowrap
   }
 }
@@ -4952,7 +4959,7 @@ body.legal-page main#main-content {
     height: 1px;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
     white-space: nowrap
   }
 }
