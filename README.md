@@ -1,6 +1,6 @@
-# Bijay Koirala - SEO Executive & SEO Strategist Portfolio
+# Bijay Koirala - SEO Strategist Portfolio
 
-Source code for [bijaykoirala0.com.np](https://bijaykoirala0.com.np/), the portfolio of **Bijay Koirala**, SEO Executive at RankMeTop and SEO Strategist at RestoRefine, based in Nepal.
+Source code for [bijaykoirala0.com.np](https://bijaykoirala0.com.np/), the portfolio of **Bijay Koirala**, SEO Strategist at RestoRefine and former SEO Executive at RankMeTop, based in Nepal.
 
 Bijay works on SEO strategy and execution for international ecommerce and service businesses in the US, UK, Ireland and Australia: SEO audits, keyword and SERP analysis, topical maps, on-page optimization, internal linking and Search Console reporting. Alongside SEO he builds Python automation, API integrations and Chrome extensions.
 
