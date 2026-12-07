@@ -34,11 +34,78 @@ initMagnetic();
 initCursorTrail();
 updateNPTime();
 setInterval(updateNPTime, 1000);
+initTimeConverter();
 
 /* live Nepal time */
 function updateNPTime(){
   const el = document.getElementById('npTime');
   if(el) el.textContent = new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' NPT';
+}
+
+/* ── time converter: visitor zone (read from the device; nothing is sent or stored) vs Nepal ── */
+function initTimeConverter(){
+  const sel=document.getElementById('tzZone');
+  if(!sel) return;
+  const NP='Asia/Kathmandu';
+  const timeIn=document.getElementById('tzTime'), dateIn=document.getElementById('tzDate'), nowBtn=document.getElementById('tzNow');
+  const el=id=>document.getElementById(id);
+  let live=true;
+  let detected='';
+  try{ detected=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+  if(detected){
+    if(![...sel.options].some(o=>o.value===detected)){
+      const o=document.createElement('option');
+      o.value=detected;
+      o.textContent=detected.split('/').pop().replace(/_/g,' ').replace('Katmandu','Kathmandu')+' (detected)';
+      sel.insertBefore(o,sel.firstChild);
+    }
+    sel.value=detected;
+  }
+  const parts=(zone,d)=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'})
+    .formatToParts(d).reduce((a,x)=>(a[x.type]=+x.value,a),{});
+  const offset=(zone,d)=>{ const p=parts(zone,d); return (Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(d.getTime()/1000)*1000)/60000; };
+  const fromLocal=(zone,y,m,d,h,mi)=>{
+    const g=Date.UTC(y,m-1,d,h,mi);
+    let t=g-offset(zone,new Date(g))*60000;
+    t=g-offset(zone,new Date(t))*60000;
+    return new Date(t);
+  };
+  const ymd=(zone,d)=>{ const p=parts(zone,d); return p.year+'-'+String(p.month).padStart(2,'0')+'-'+String(p.day).padStart(2,'0'); };
+  const hhmm=(zone,d)=>{ const p=parts(zone,d); return String(p.hour).padStart(2,'0')+':'+String(p.minute).padStart(2,'0'); };
+  const time=(zone,d)=>d.toLocaleTimeString('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'});
+  const date=(zone,d)=>d.toLocaleDateString('en-GB',{timeZone:zone,weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const abbr=(zone,d)=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:zone,timeZoneName:'short'}).formatToParts(d).find(x=>x.type==='timeZoneName'); return p?p.value:''; };
+  const dayNo=(zone,d)=>{ const p=parts(zone,d); return Date.UTC(p.year,p.month-1,p.day)/864e5; };
+
+  function render(){
+    const zone=sel.value;
+    let at=new Date();
+    if(live){
+      if(document.activeElement!==timeIn) timeIn.value=hhmm(zone,at);
+      if(document.activeElement!==dateIn) dateIn.value=ymd(zone,at);
+    }else{
+      if(!timeIn.value) return;
+      const [h,mi]=timeIn.value.split(':').map(Number);
+      const [y,mo,d]=(dateIn.value||ymd(zone,at)).split('-').map(Number);
+      at=fromLocal(zone,y,mo,d,h,mi);
+    }
+    nowBtn.hidden=live&&(!detected||zone===detected);
+    el('tzYouDate').textContent=date(zone,at)+' \u00b7 '+abbr(zone,at)+(live?' \u00b7 current time':'');
+    el('tzNp').textContent=time(NP,at);
+    el('tzNpDate').textContent=date(NP,at);
+    const delta=offset(NP,at)-offset(zone,at);
+    const h=Math.floor(Math.abs(delta)/60), m=Math.abs(delta)%60;
+    const days=dayNo(NP,at)-dayNo(zone,at);
+    let msg=delta===0?'Same time as Nepal.':'Nepal is '+h+'h'+(m?' '+m+'m':'')+(delta>0?' ahead of':' behind')+' your time.';
+    if(days>0) msg+=' It is the next day in Nepal.';
+    if(days<0) msg+=' It is the previous day in Nepal.';
+    el('tzDiff').textContent=msg;
+  }
+  sel.addEventListener('change',render);
+  [timeIn,dateIn].forEach(i=>i.addEventListener('input',()=>{ if(timeIn.value&&dateIn.value){ live=false; render(); } }));
+  nowBtn.addEventListener('click',()=>{ live=true; if(detected) sel.value=detected; render(); });
+  render();
+  setInterval(()=>{ if(!paused && live) render(); },1000);
 }
 
 /* ── magnetic buttons ── */
