@@ -8,20 +8,21 @@
 - Former role: SEO Executive at RankMeTop, through December 3, 2026.
 - Based in Nepal (GMT+5:45); serves clients worldwide, including the US, UK, Ireland and Australia. Languages: English, Nepali, Hindi.
 - Open only to selected remote part-time contracts that fit alongside his full-time role. Do not describe him as full-time freelance, as a current SEO Executive, or as available for unlimited work.
-- Does not offer link building, standalone graphic design or long-form content writing. On Shopify, WordPress and WooCommerce he does SEO work, not theme, plugin or app development.
+- Does not offer link building, standalone graphic design or long-form content writing. He does SEO work on Shopify, WordPress, WooCommerce and custom-coded sites (HTML, templates, structured data), not CMS theme, plugin or app development.
 
 ## Links
 
 - [Website](https://bijaykoirala0.com.np/)
 - [GitHub](https://github.com/bijay085)
 - [LinkedIn](https://www.linkedin.com/in/bijay-koirala/)
-- [Email](mailto:bijaykoirala003@gmail.com): usually replies within 24 hours
+- [Email](mailto:bijaykoirala003@gmail.com): usually replies within 3 hours when awake
 
 ## SEO Work
 
 - Strategy and execution for in-house and international client projects, managing several at once and delegating tasks to a team
 - SEO audits, prioritization and client reporting (Search Console, analytics)
 - Keyword, search-intent, SERP and competitor analysis
+- AEO (featured snippets, AI Overviews) and GEO (being found and cited by AI assistants), alongside traditional SEO
 - Domain-wide analysis, topical maps and topical authority
 - On-page SEO, internal linking and content optimization
 - Technical checks are secondary and used when relevant

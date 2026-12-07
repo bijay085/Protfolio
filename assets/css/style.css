@@ -4964,8 +4964,179 @@ body.legal-page main#main-content {
   }
 }
 
+/* Request a Quote: on tablets and phones the checklist collapses behind "Show more". */
+.quote-more {
+  display: none
+}
+
+@media(max-width:900px) {
+  #pricing .quote-details .more-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap
+  }
+
+  #pricing .quote-details .quote-more {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 14px;
+    color: var(--vi);
+    font-family: var(--mono);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer
+  }
+
+  #pricing .quote-details .quote-more::after {
+    content: '93';
+    margin-left: 6px;
+    transition: transform .2s ease
+  }
+
+  #pricing .quote-details:has(> .more-toggle:checked) .quote-more::after {
+    transform: rotate(180deg)
+  }
+
+  #pricing .quote-details:not(:has(> .more-toggle:checked)) > ul,
+  #pricing .quote-details:not(:has(> .more-toggle:checked)) > .quote-note {
+    display: none
+  }
+}
+
 /* Benefits list as its own section: no divider directly under the section heading. */
 #benefits .results-outcomes {
   margin-top: 0;
   border-top: 0
+}
+
+/* Time converter */
+#timezone [hidden] {
+  display: none
+}
+
+#timezone .tz {
+  display: grid;
+  gap: 16px;
+  max-width: 1062px
+}
+
+#timezone .tz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px
+}
+
+#timezone .tz-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 24px 28px;
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .06)
+}
+
+#timezone .tz-panel-np {
+  justify-content: center;
+  border-color: var(--vi)
+}
+
+#timezone .tz-label {
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tx2)
+}
+
+#timezone .tz-label + .tz-time {
+  margin-top: -2px
+}
+
+#timezone .tz-time.tz-datein {
+  font-size: 1.1rem;
+  margin-bottom: 10px
+}
+
+#timezone .tz-select,
+#timezone .tz-time {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--tx);
+  background: var(--card);
+  border: 1px solid var(--bdr2);
+  border-radius: 10px
+}
+
+#timezone .tz-select {
+  margin-bottom: 10px
+}
+
+#timezone .tz-time {
+  font-family: var(--mono);
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.2
+}
+
+#timezone .tz-select:focus-visible,
+#timezone .tz-time:focus-visible {
+  outline: 2px solid var(--cy);
+  outline-offset: 2px
+}
+
+#timezone .tz-arrow {
+  align-self: center;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--vi)
+}
+
+#timezone .tz-result {
+  font-family: var(--mono);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--vi)
+}
+
+#timezone .tz-date {
+  font-family: var(--mono);
+  font-size: .85rem;
+  color: var(--tx2)
+}
+
+#timezone .tz-diff {
+  width: 100%;
+  margin: 10px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--bdr);
+  font-family: var(--mono);
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--cy)
+}
+
+@media(max-width:760px) {
+  #timezone .tz-grid {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  #timezone .tz-arrow {
+    justify-self: center;
+    transform: rotate(90deg)
+  }
 }
