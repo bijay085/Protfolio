@@ -673,7 +673,7 @@ section::after {
   box-shadow: none
 }
 
-@media(max-width:768px) {
+@media(max-width:900.98px) {
   .exp-tl-spine {
     display: none
   }
@@ -684,6 +684,10 @@ section::after {
 
   .exp-tl-cell-empty {
     display: none
+  }
+
+  .exp-timeline .exp-tl-row {
+    padding-bottom: 16px
   }
 }
 
@@ -931,25 +935,51 @@ section::after {
     transition: transform .2s ease;
   }
 
+  #about #aText:has(> .more-toggle:checked) .about-more::after {
+    transform: rotate(180deg);
+  }
+
+  #about .about-more {
+    margin-top: 10px
+  }
+}
+
+/* Phones (single column): collapsed shows only the first 4 lines so "Read more" sits higher. */
+@media(max-width:640px) {
   #about #aText:not(:has(> .more-toggle:checked)) > p:nth-of-type(n+2),
   #about #aText:not(:has(> .more-toggle:checked)) > .grad-line {
     display: none;
   }
 
-  #about #aText:has(> .more-toggle:checked) .about-more::after {
-    transform: rotate(180deg);
-  }
-
-  /* Collapsed: show only the first 4 lines so "Read more" sits higher. */
   #about #aText:not(:has(> .more-toggle:checked)) > p:first-of-type {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
     overflow: hidden
   }
+}
 
-  #about .about-more {
-    margin-top: 10px
+/* Tablets (two columns): collapsed text fills the height of the photo and stats column. */
+@media(min-width:641px) and (max-width:900px) {
+  #about .about-left {
+    position: relative;
+    align-self: stretch
+  }
+
+  #about #aText:not(:has(> .more-toggle:checked)) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden
+  }
+
+  #about #aText:not(:has(> .more-toggle:checked)) > .about-more {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding-top: 56px;
+    background: linear-gradient(transparent, var(--bg) 65%)
   }
 }
 
