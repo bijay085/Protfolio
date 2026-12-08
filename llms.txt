@@ -53,7 +53,7 @@ Python automation, API integrations, web scraping, Google Apps Script connectors
 - [InfoFill](https://chromewebstore.google.com/detail/infofill/pahmcohlbodgpmagnneghackbogangdc): Chrome extension that fills citation and listing forms
 - [NetAudit](https://github.com/bijay085/netaudit_full): MikroTik RouterOS audit system (Python, Django)
 - [FraudShield](https://github.com/bijay085/FraudShield-Project): rule-based ecommerce fraud detection (Python, Flask, MongoDB)
-- [NothingWidget](https://github.com/bijay085/NothingWidget): Android widget platform (Kotlin, Jetpack Compose)
+- [NothingLab](https://github.com/bijay085/NothingLab): open-source Nothing phone app with widgets, live wallpapers and Glyph Matrix animations (Kotlin, Jetpack Compose)
 - [Medicine Reminder](https://github.com/bijay085/medicine-reminder): Android medication reminder app (Expo, React Native)
 
 ## Experience
