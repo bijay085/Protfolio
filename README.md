@@ -17,7 +17,7 @@ Bijay works on SEO strategy and execution for international ecommerce and servic
 - [InfoFill](https://chromewebstore.google.com/detail/infofill/pahmcohlbodgpmagnneghackbogangdc): Chrome extension that fills citation, directory and listing forms from locally stored business information.
 - [NetAudit](https://github.com/bijay085/netaudit_full): MikroTik RouterOS configuration audit system (Python, Django).
 - [FraudShield](https://github.com/bijay085/FraudShield-Project): Rule-based ecommerce fraud detection platform (Python, Flask, MongoDB).
-- [NothingWidget](https://github.com/bijay085/NothingWidget): Native Android widget platform (Kotlin, Jetpack Compose).
+- [NothingLab](https://github.com/bijay085/NothingLab): Open-source Nothing phone app with widgets, live wallpapers and Glyph Matrix animations (Kotlin, Jetpack Compose).
 - [Medicine Reminder](https://github.com/bijay085/medicine-reminder): Android-first medication reminder app (Expo, React Native, TypeScript).
 
 ## Site stack
