@@ -1894,18 +1894,6 @@ section {
     align-items: flex-start
   }
 
-  .stat {
-    border-bottom: 1px solid var(--bdr)
-  }
-
-  .stat:nth-child(2n) {
-    border-right: none
-  }
-
-  .stat:nth-last-child(-n+2) {
-    border-bottom: none
-  }
-
   .ct-val {
     font-size: .75rem;
     max-width: 100%;
@@ -2435,7 +2423,7 @@ main#main-content > section {
 }
 
 .about-wrap {
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
   gap: clamp(42px, 8vw, 120px)
 }
 
@@ -2481,6 +2469,18 @@ main#main-content > section {
 
 .stat:last-child {
   border-right: 0
+}
+
+/* four across a narrow column: sentence-case body font keeps labels at 11px on one line */
+#aStats .stat {
+  padding: 16px 8px
+}
+
+#aStats .sl {
+  font-family: var(--body);
+  font-size: .6875rem;
+  text-transform: none;
+  letter-spacing: 0
 }
 
 .sv {
@@ -2652,14 +2652,6 @@ main#main-content > section {
 
   .profile-wrap {
     justify-content: flex-start
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, 1fr)
-  }
-
-  .stat:nth-child(-n+2) {
-    border-bottom: 1px solid var(--bdr)
   }
 }
 
@@ -3511,7 +3503,7 @@ main#main-content h3 {
   }
 
   main#main-content .stat {
-    padding: 12px 10px
+    padding: 12px 8px
   }
 
   /* cards */
@@ -3724,21 +3716,6 @@ main#main-content h3 {
     width: 100%;
     max-width: none;
     justify-self: stretch
-  }
-}
-
-/* About stats sit in a narrow column up to 900px: use 2x2 there too. */
-@media(max-width:900px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr)
-  }
-
-  .stat:nth-child(2n) {
-    border-right: 0
-  }
-
-  .stat:nth-child(-n+2) {
-    border-bottom: 1px solid var(--bdr)
   }
 }
 

@@ -1,8 +1,8 @@
 # Bijay Koirala - SEO Strategist Portfolio
 
-Source code for [bijaykoirala0.com.np](https://bijaykoirala0.com.np/), the portfolio of **Bijay Koirala**, an SEO expert in Nepal and freelance SEO Specialist on contract for a growth marketing agency, formerly SEO Executive at RankMeTop.
+Source code for [bijaykoirala0.com.np](https://bijaykoirala0.com.np/), the portfolio of **Bijay Koirala**, an SEO expert in Nepal and SEO Strategist.
 
-Bijay works on SEO strategy and execution for international ecommerce and service businesses in the US, UK, Ireland and Australia: SEO audits, keyword and SERP analysis, topical maps, on-page optimization, internal linking and Search Console reporting. Alongside SEO he builds Python automation, API integrations and Chrome extensions.
+Bijay works on SEO strategy and execution for international health, ecommerce and service businesses in the US, UK, Ireland and Australia: SEO audits, keyword and SERP analysis, topical maps, on-page optimization, internal linking and Search Console reporting. Alongside SEO he builds Python automation, API integrations and Chrome extensions.
 
 ## Profiles
 
