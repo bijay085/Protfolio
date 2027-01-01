@@ -3,3 +3,5 @@
 /dist/* /404.html 404!
 # The repository README is for GitHub, not a public page of the site.
 /README.md /404.html 404!
+# Helper script for editing shared parts, not a page.
+/sync.py /404.html 404!

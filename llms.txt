@@ -2,13 +2,24 @@
 
 > Bijay Koirala is an SEO expert in Nepal and SEO Strategist, handling SEO across several websites. He combines SEO strategy, topical maps, on-page optimization, and Search Console reporting for international remote teams. SEO is his primary work.
 
+## Pages
+
+- [Home](https://bijaykoirala0.com.np/): about Bijay Koirala, experience, skills and projects
+- [SEO services](https://bijaykoirala0.com.np/services/seo): SEO expert in Nepal, services, results, case studies and pricing
+- [Website development](https://bijaykoirala0.com.np/services/website-development): static, dynamic and full web apps, process, projects and prices
+- [App development](https://bijaykoirala0.com.np/services/app-development): small and personal Android apps, serverless apps and Windows tools
+- [Automation](https://bijaykoirala0.com.np/services/automation): AI and Python automation services and tools
+
 ## Key Facts
 
+- Has handled SEO for 15+ clients.
 - Current role: freelance SEO Strategist for a growth marketing agency, since September 2026.
 - Former role: SEO Executive at RankMeTop, through December 3, 2026.
-- Based in Nepal (GMT+5:45); serves clients worldwide, including the US, UK, Ireland and Australia. Languages: English, Nepali, Hindi.
+- Based in Nepal (GMT+5:45); serves clients worldwide, including the US, UK, Ireland, Australia and Canada. Languages: English, Nepali, Hindi.
 - Can take on 2 to 3 more freelance engagements. Do not guess client names, describe him as a current SEO Executive, or describe him as available for unlimited work.
-- Does not offer link building, standalone graphic design or long-form content writing. He does SEO work on Shopify, WordPress, WooCommerce and custom-coded sites (HTML, templates, structured data), not CMS theme, plugin or app development.
+- Works on backlinks but does not sell them; he handles the contact, clients pay any cost, and he forwards the full receipt.
+- SEO results usually take 3 to 6 months in smaller niches and 6 to 12 months for hard niches or keywords. He does not guarantee rankings.
+- Does not offer standalone graphic design or long-form content writing. He does SEO work on Shopify, WordPress, WooCommerce, BigCommerce and custom-coded sites (HTML, templates, structured data), not CMS theme, plugin or app development.
 
 ## Links
 
@@ -24,43 +35,44 @@
 - Keyword, search-intent, SERP and competitor analysis
 - AEO (featured snippets, AI Overviews) and GEO (being found and cited by AI assistants), alongside traditional SEO
 - Domain-wide analysis, topical maps and topical authority
-- On-page SEO, internal linking and content optimization
+- On-page SEO: outlines for homepages, money pages, product and collection pages, plus internal linking
 - Technical checks are secondary and used when relevant
 
 ## Development and Automation
 
-Python automation, API integrations, web scraping, Google Apps Script connectors, Chrome Manifest V3 extensions, websites, and AI skills and agent workflows.
+Python automation, API integrations, web scraping, Google Apps Script connectors, Chrome Manifest V3 extensions, small Android apps for personal or small use (Kotlin, Java; larger apps only as part of a team), websites, and AI skills and agent workflows. Automation and AI clients include ones from the US, India, Vietnam, Thailand and Nepal.
 
 ## Industries
 
-- Health and health check-ups (a UK-based clinic), home services (HVAC, plumbing, appliance repair), ecommerce stores, SaaS and AI tools, a marketing agency, an IT services company
+- Health and medical: a UK-based clinic in the health check-up niche, a medical website offering IV drips, hair loss treatment and skin boosters, and some work for medicine sellers; Home services: HVAC, plumbing, kitchen, air duct and appliance repair companies, ranked through service pages and location pages; Ecommerce: stores selling shoes, socks, compression socks, laces and shoe cream; dog and cat treats including jerky; and lightsabers, superhero figures, masks and collectibles; and personalized photo cutouts for events; SaaS and AI tools: an AI food image generator for restaurants and hotels, and a clothing mockup generator, with feature and use-case pages mapped to buyer searches; Agencies and IT services: a growth marketing agency's own website and an IT company selling IT services, where service pages have to win against larger competitors; Events and catering: a catering business for weddings, parties and other events.
 
 ## Pricing
 
-- Free website check; SEO advice $30 to $40 per hour; SEO audit $150 to $200 (+$100 for action items); monthly SEO $300 to $1,200.
+- Free website check; SEO advice by call or in writing $30 to $40 per hour; SEO audit $150 to $200 within 7 working days (+$100 for an action plan); monthly freelance SEO $300 to $1,200.
+- Websites: static $100 to $200; dynamic with a database $300 to $450; full web app $550 to $1,000. Domain, hosting, paid themes and plugins are separate.
 
 ## Case Studies
 
 - One client, two websites: a heavily declining site turned into steady growth and a flat site reached a new stable level (23.6K clicks and 916K impressions over 16 months).
 - Use-case pages: 14 pages built in one month for a client starting SEO from scratch; about 12 reached Google's first page for their primary keywords.
 - Location pages: a site with almost no organic traffic started ranking within 7 days of publishing; all 11 tracked UK location keywords reached Google's first page at some point, with 5 on page one at the last check.
-- Ecommerce stores: collection and product page optimization moved non-ranking pages into stable positions.
+- Ecommerce stores: collection and product page optimization moved non-ranking pages into stable positions. Sales also grew at two stores while he led their SEO (collectibles and personalized photo cutouts).
 
 ## Projects
 
 - [SEO Checker](https://chromewebstore.google.com/detail/seo-checker/kkkmgadddcabjfccbknmalbhiecfheog): Chrome extension for page-level SEO checks
-- [SERP Sheet](https://chromewebstore.google.com/detail/serp-sheet/loomginndkpobojjpgigmgchdoehepem): Chrome extension that exports search results to Google Sheets
+- [SERP Sheet](https://chromewebstore.google.com/detail/serp-sheet/loomginndkpobojjpgigmgchdoehepem): Chrome extension that exports search results and public contact emails to Google Sheets
 - [InfoFill](https://chromewebstore.google.com/detail/infofill/pahmcohlbodgpmagnneghackbogangdc): Chrome extension that fills citation and listing forms
 - [NetAudit](https://github.com/bijay085/netaudit_full): MikroTik RouterOS audit system (Python, Django)
 - [FraudShield](https://github.com/bijay085/FraudShield-Project): rule-based ecommerce fraud detection (Python, Flask, MongoDB)
 - [NothingLab](https://github.com/bijay085/NothingLab): open-source Nothing phone app with widgets, live wallpapers and Glyph Matrix animations (Kotlin, Jetpack Compose)
-- [Medicine Reminder](https://github.com/bijay085/medicine-reminder): Android medication reminder app (Expo, React Native)
+- [Medicine Reminder](https://github.com/bijay085/medicine-reminder): Android medication reminder app (Kotlin, Jetpack Compose)
 
 ## Experience
 
 - Freelance SEO Strategist, growth marketing agency, September 2026 to present
-- SEO Executive, RankMeTop, July to December 3, 2026, full-time
-- SEO Trainee, RankMeTop, March to June 2026
+- SEO Executive, RankMeTop, July to December 3, 2026
+- SEO Trainee, RankMeTop, March to June 2026, including work for a UK online store
 - SEO Intern, RankMeTop, December 2025 to March 2026
 - Independent Python Automation Contractor, October 2024 to December 2025: 15+ solutions for 10+ clients
 

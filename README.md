@@ -22,4 +22,4 @@ Bijay works on SEO strategy and execution for international health, ecommerce an
 
 ## Site stack
 
-Static HTML, CSS and vanilla JavaScript, deployed on Netlify. Structured data (Person, ProfilePage, FAQPage) lives in `index.html`; `llms.txt` gives AI assistants an accurate summary.
+Static HTML, CSS and vanilla JavaScript, deployed on Netlify. Structured data (Person, ProfilePage, FAQPage) lives in `index.html`.

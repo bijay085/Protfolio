@@ -1,3 +1,23 @@
+# Local tool folders
+.claude/
 .netlify/
 .chrome-audit/
 .impeccable/
+.vscode/
+.idea/
+
+# Private keys and settings
+.env
+.env.*
+
+# Generated files
+__pycache__/
+*.pyc
+node_modules/
+*.log
+*.tmp
+
+# Files Windows and macOS make
+Thumbs.db
+desktop.ini
+.DS_Store
