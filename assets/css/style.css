@@ -100,7 +100,7 @@ a:hover{color:var(--blue-dk)}
 :is(.path,.climb,.skills,#pricing) .ticks li::before{left:0}
 
 /* ── cards: one border, corner and background ── */
-.box,.tz,.ai,.skills>li,.proof figure,.shots figure,.wins li{border:1px solid var(--line);border-radius:16px;background:#fff}
+.box,.tz,.ai,.skills,.proof figure,.shots figure,.wins li{border:1px solid var(--line);border-radius:16px;background:#fff}
 .box,.tz,.ai,.note,.brief{padding:var(--card)}
 .apps .box,.proof figure,.shots figure,.wins li{padding:var(--card-s)}
 .box{display:flex;flex-direction:column;align-items:flex-start}
@@ -313,9 +313,11 @@ p.open::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;backg
 .climb .btn{margin-top:var(--s2)}
 
 /* ── skills and tools ── */
-.skills{display:grid;gap:var(--s2)}
-.skills>li{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,3fr);gap:20px;align-items:center;padding:22px 32px}
-.skills svg{--size:52px}
+.skills{padding:0 32px}
+.skills>li{display:grid;min-height:100px;grid-template-columns:32px minmax(0,1fr) minmax(0,3fr);gap:20px;align-items:center;padding-block:20px}
+.skills>li+li{border-top:1px solid var(--line)}
+.skills svg{--size:32px}
+.skills h3{font-size:1.125rem}
 .skills .ticks{columns:3;column-gap:var(--s2);margin-block:-4px;color:var(--ink)}
 .skills .ticks li{break-inside:avoid;margin:0;padding-block:4px}
 .skills .ticks li::before{top:calc(4px + .5lh - 3px)}
@@ -502,7 +504,7 @@ h2+.split{margin-top:var(--s4)}
 /* ── tablet on its side ── */
 @media (max-width:1180px){
   .orbits{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .skills>li{grid-template-columns:52px minmax(0,1fr);gap:var(--s2) 20px}
+  .skills>li{grid-template-columns:32px minmax(0,1fr);gap:var(--s2) 20px}
   .skills .ticks{grid-column:2;columns:2}
 }
 
@@ -628,8 +630,10 @@ h2+.split{margin-top:var(--s4)}
 
   .climb.play ol>li{animation:none} /* the dots move instead: a moving row would carry its dot off the curve */
 
-  .skills>li{grid-template-columns:40px minmax(0,1fr);gap:12px 14px;padding:var(--card)}
-  .skills svg{--size:40px}
+  .skills>li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding-block:var(--card)}
+  .skills{padding:0 var(--card)}
+  .skills svg{--size:28px}
+  .skills h3{font-size:1rem}
   .skills .ticks{grid-column:1/-1;columns:1}
   /* tools: one row that moves by itself or by swipe, the next circle shows at the edge */
   .orbits{display:flex;gap:0;margin:var(--s3) calc(-1*var(--gutter)) 0;padding:28px calc(50vw - 144px) 0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
