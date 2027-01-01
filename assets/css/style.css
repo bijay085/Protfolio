@@ -143,7 +143,7 @@ a:hover{color:var(--blue-dk)}
 #services-menu{position:absolute;top:calc(100% + 15px);left:-20px;display:none;min-width:14rem;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 12px 32px rgba(19,34,56,.1)}
 #services-menu::before{content:"";position:absolute;inset:-16px 0 auto;height:16px} /* keeps hover alive across the gap */
 #nav #services-menu a{padding-inline:12px;border-radius:8px}
-#nav #services-menu a:hover{background:var(--pale);color:var(--accent)}
+#nav #services-menu a:hover{background:var(--pale);color:var(--blue-dk)}
 .drop [aria-expanded=true]+#services-menu,html:not(.js) .drop:focus-within #services-menu{display:block}
 .drop [aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
 @media (hover:hover) and (min-width:901px){
