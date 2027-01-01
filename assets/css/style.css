@@ -62,7 +62,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:72px}
 /* in @supports so Firefox does not log a warning for what it lacks */
-@supports (-webkit-text-size-adjust:100%){html{-webkit-text-size-adjust:100%}}
+html{-webkit-text-size-adjust:none} /* none, not 100%: Firefox logs a warning for 100% */
 body{display:flex;flex-direction:column;min-height:100svh;overflow-x:clip;background:#fff;color:var(--text)}
 main{flex:1;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
@@ -84,7 +84,8 @@ p.open,.orbit li,.show:not(.btn) span,#nav [aria-current],.drop:has([aria-curren
 h1,h2,h3,strong,summary,dt,.price,.brand,.foot-name{color:var(--ink)}
 .meta,.fine,.price small,.price+p,.tz label,.tz-reset,.story dt,figcaption,.wins p,.ai p,.note li,.expect li,.path span,.path p,.climb .when,.climb p,.brief dd,.reach a,.row,.go,#foot,#foot a{color:var(--muted)}
 h1,h2,h3{text-wrap:balance}
-@supports (text-wrap:pretty){p,li,dd{text-wrap:pretty}}
+html{--tidy:pretty}
+p,li,dd{text-wrap:var(--tidy)} /* through a variable: Firefox does not know pretty and logs a warning, even inside @supports */
 summary,.note:not(.terms) li{text-wrap:balance} /* no single word left on the last line */
 a{color:var(--blue);text-underline-offset:.2em}
 a:hover{color:var(--blue-dk)}
@@ -397,7 +398,16 @@ h2+.split{margin-top:var(--s4)}
 .legal{max-width:70ch}
 .legal h1{margin-bottom:var(--s3)}
 .legal h2{margin:var(--s4) 0 var(--s1)}
-.error .page-title{max-width:none}
+/* 404: one card with a line in two corners */
+.error-card{position:relative;max-width:45rem;margin-inline:auto;padding:clamp(40px,5vw,64px) clamp(24px,5vw,64px);border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 20px 50px rgba(36,87,230,.07)}
+.error-card::before,.error-card::after{content:"";position:absolute;width:48px;height:48px;border:solid var(--accent);pointer-events:none}
+.error-card::before{top:14px;left:14px;border-width:2px 0 0 2px}
+.error-card::after{right:14px;bottom:14px;border-width:0 2px 2px 0}
+.error .code{color:var(--blue);font:700 clamp(5rem,13vw,8rem)/.9 var(--display);letter-spacing:-.03em}
+.error .code+p{margin-top:var(--s2);color:var(--muted)}
+.error .page-title{max-width:none;margin-block:var(--s1) var(--s2)}
+.error .help{margin-block:var(--s3);padding:var(--s2) 20px;border-left:3px solid var(--accent);background:var(--wash)}
+.error .help h2{margin-bottom:4px;font:var(--sub)}
 
 /* ── movement: one quiet entrance, drawings play when main.js adds .play ── */
 @media (prefers-reduced-motion:no-preference){
@@ -627,6 +637,11 @@ h2+.split{margin-top:var(--s4)}
   .orbit{margin-bottom:28px}
 
   .actions .btn{flex:1}
+  .error .actions{gap:12px}
+  .error .actions .btn:first-child{flex-basis:100%}
+  .error-card::before,.error-card::after{width:26px;height:26px}
+  .error-card::before{top:10px;left:10px}
+  .error-card::after{right:10px;bottom:10px}
   .offers .actions{gap:12px}
   .offers .actions .btn{flex:none}
   .offers .btn{padding-inline:14px}
