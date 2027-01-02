@@ -165,7 +165,7 @@ section:not(.tint,.glow)+section:not(.tint,.glow){padding-top:0}
 #hero,.glow{background:var(--glow)}
 .head{max-width:46rem;margin-bottom:var(--s4)}
 .head p{margin-top:var(--s2)}
-#expect .head,#services .head{max-width:none}
+#expect .head,#services .head,.head:has(+.setup){max-width:none}
 
 /* ── hero ── */
 /* nearly fills the first screen; less space below than above, so the numbers sit close to the buttons */
@@ -534,6 +534,12 @@ h2+.split{margin-top:var(--s4)}
   .four .actions .btn{flex:1;min-height:40px}
   .four .actions .go{display:none}
 }
+
+/* setup steps in full: numbered, so a reader can keep their place */
+.setup ol{list-style:decimal;margin-top:var(--s2);padding-left:1.4em;overflow-wrap:anywhere}
+.setup li{padding-left:4px}
+.setup li+li{margin-top:12px}
+.setup li::marker{color:var(--accent)}
 
 /* ── tablet on its side ── */
 @media (max-width:1180px){

@@ -12,6 +12,7 @@
 - [SEO Checker](https://bijaykoirala0.com.np/tools/seo-checker): SEO Checker Chrome extension, what it does and how to use it
 - [SERP Sheet](https://bijaykoirala0.com.np/tools/serp-sheet): SERP Sheet Chrome extension, what it does and how to use it
 - [InfoFill](https://bijaykoirala0.com.np/tools/infofill): InfoFill Chrome extension, what it does and how to use it
+- [Google SEO MCP](https://bijaykoirala0.com.np/tools/google-seo-mcp): Search Console and GA4 in Claude Desktop, what it does and how to set it up
 - [Nothing Lab](https://bijaykoirala0.com.np/tools/nothinglab): Nothing Lab Android app, what it does and how to install it
 
 ## Key Facts
