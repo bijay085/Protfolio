@@ -165,7 +165,7 @@ section:not(.tint,.glow)+section:not(.tint,.glow){padding-top:0}
 #hero,.glow{background:var(--glow)}
 .head{max-width:46rem;margin-bottom:var(--s4)}
 .head p{margin-top:var(--s2)}
-#expect .head{max-width:none}
+#expect .head,#services .head{max-width:none}
 
 /* ── hero ── */
 /* nearly fills the first screen; less space below than above, so the numbers sit close to the buttons */
@@ -519,6 +519,20 @@ h2+.split{margin-top:var(--s4)}
   .offers .actions{column-gap:12px}
   .offers .actions :is(.btn,.go){font-size:.875rem}
   .offers .actions .btn{padding-inline:12px}
+}
+
+/* four service cards in one row, kept short: smaller drawing and text, and the title is the link as on phones */
+@media (min-width:901px) and (max-width:1100px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1101px){
+  .four{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+  .four .box{padding:20px}
+  .four .box>svg:not(.icon){max-height:104px;margin-bottom:16px}
+  .four .box>p,.four .ticks{font-size:.875rem}
+  .four .ticks{margin-bottom:20px}
+  .four h3 a{color:var(--blue)}
+  .four .actions{align-self:stretch}
+  .four .actions .btn{flex:1;min-height:40px}
+  .four .actions .go{display:none}
 }
 
 /* ── tablet on its side ── */
