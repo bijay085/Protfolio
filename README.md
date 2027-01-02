@@ -18,7 +18,7 @@ Bijay works on SEO strategy and execution for international health, ecommerce an
 - [NetAudit](https://github.com/bijay085/netaudit_full): MikroTik RouterOS configuration audit system (Python, Django).
 - [FraudShield](https://github.com/bijay085/FraudShield-Project): Rule-based ecommerce fraud detection platform (Python, Flask, MongoDB).
 - [NothingLab](https://github.com/bijay085/NothingLab): Open-source Nothing phone app with widgets, live wallpapers and Glyph Matrix animations (Kotlin, Jetpack Compose).
-- [Medicine Reminder](https://github.com/bijay085/medicine-reminder): Android-first medication reminder app (Expo, React Native, TypeScript).
+- [Medicine Reminder](https://github.com/bijay085/medicine-reminder): Android medication reminder app (Kotlin, Jetpack Compose).
 
 ## Site stack
 

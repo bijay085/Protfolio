@@ -14,7 +14,7 @@ parts = {m[2]: m[0] for m in SHARED.finditer(home)}
 versions = {m[1]: m[0] for m in VERSION.finditer(home)}
 assert set(parts) == {'hdr', 'contact', 'foot', 'seo-tools'} and len(versions) == 2, (list(parts), versions)
 
-pages = [p for p in [*ROOT.glob('*.html'), *ROOT.glob('services/*.html')] if p.name != 'index.html']
+pages = [p for p in [*ROOT.glob('*.html'), *ROOT.glob('services/*.html'), *ROOT.glob('tools/*.html')] if p.name != 'index.html']
 for path in [*pages, ROOT / '_headers']:
     old = path.read_text('utf-8')
     url = '/' + path.relative_to(ROOT).with_suffix('').as_posix()

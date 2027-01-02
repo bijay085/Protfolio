@@ -9,6 +9,10 @@
 - [Website development](https://bijaykoirala0.com.np/services/website-development): static, dynamic and full web apps, process, projects and prices
 - [App development](https://bijaykoirala0.com.np/services/app-development): small and personal Android apps, serverless apps and Windows tools
 - [Automation](https://bijaykoirala0.com.np/services/automation): AI and Python automation services and tools
+- [SEO Checker](https://bijaykoirala0.com.np/tools/seo-checker): SEO Checker Chrome extension, what it does and how to use it
+- [SERP Sheet](https://bijaykoirala0.com.np/tools/serp-sheet): SERP Sheet Chrome extension, what it does and how to use it
+- [InfoFill](https://bijaykoirala0.com.np/tools/infofill): InfoFill Chrome extension, what it does and how to use it
+- [Nothing Lab](https://bijaykoirala0.com.np/tools/nothinglab): Nothing Lab Android app, what it does and how to install it
 
 ## Key Facts
 
@@ -53,7 +57,7 @@ Python automation, API integrations, web scraping, Google Apps Script connectors
 
 ## Case Studies
 
-- One client, two websites: a heavily declining site turned into steady growth and a flat site reached a new stable level (23.6K clicks and 916K impressions over 16 months).
+- One client, two websites: a heavily declining site turned into steady growth and a flat site reached a new stable level (23.6K clicks and 916K impressions in a 16-month window).
 - Use-case pages: 14 pages built in one month for a client starting SEO from scratch; about 12 reached Google's first page for their primary keywords.
 - Location pages: a site with almost no organic traffic started ranking within 7 days of publishing; all 11 tracked UK location keywords reached Google's first page at some point, with 5 on page one at the last check.
 - Ecommerce stores: collection and product page optimization moved non-ranking pages into stable positions. Sales also grew at two stores while he led their SEO (collectibles and personalized photo cutouts).

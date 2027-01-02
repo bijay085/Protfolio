@@ -17,9 +17,27 @@ if(tog){
   });
 }
 
+/* section links scroll without leaving #name in the address bar */
+function goTo(id){
+  const t=document.getElementById(id);
+  if(!t) return false;
+  if(!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1');
+  t.focus({preventScroll:true});
+  t.scrollIntoView();
+  return true;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href*="#"]');
+  if(!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target==='_blank') return;
+  if(a.origin===location.origin && a.pathname===location.pathname && goTo(a.hash.slice(1))) e.preventDefault();
+});
+/* arriving from another page with /#about: land on the section, then tidy the address */
+addEventListener('load',()=>{
+  if(goTo(location.hash.slice(1))) history.replaceState(history.state,'',location.pathname+location.search);
+});
+
 /* services dropdown: CSS handles hover, this adds click, touch and keyboard */
-const drop=document.querySelector('.drop');
-if(drop){
+document.querySelectorAll('.drop').forEach(drop=>{
   const btn=drop.querySelector('button'), show=open=>btn.setAttribute('aria-expanded',String(open));
   btn.addEventListener('click',()=>show(btn.getAttribute('aria-expanded')!=='true'));
   drop.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse' && innerWidth>900) show(false); });
@@ -28,7 +46,28 @@ if(drop){
   drop.addEventListener('keydown',e=>{
     if(e.key==='Escape' && btn.getAttribute('aria-expanded')==='true'){ e.stopPropagation(); show(false); btn.focus(); }
   });
-}
+});
+
+/* tool page screenshots: dots, auto-advance unless reduced motion, pause on hover or focus */
+document.querySelectorAll('.slides').forEach(box=>{
+  const imgs=[...box.querySelectorAll('img')], nav=document.createElement('div');
+  let at=0;
+  nav.className='dots';
+  const dots=imgs.map((img,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.setAttribute('aria-label',`Screenshot ${i+1} of ${imgs.length}`);
+    b.addEventListener('click',()=>show(i));
+    return nav.appendChild(b);
+  });
+  function show(n){
+    at=n;
+    imgs.forEach((img,i)=>img.style.opacity=i===n?1:0);
+    dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===n)));
+  }
+  box.after(nav); show(0);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setInterval(()=>{ const s=box.parentElement; if(!s.matches(':hover') && !s.contains(document.activeElement)) show((at+1)%imgs.length); },4000);
+});
 
 /* hairline under the header once the page moves */
 const edge=()=>hdr.classList.toggle('scrolled',window.scrollY>8);
